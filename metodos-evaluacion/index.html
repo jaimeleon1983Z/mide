@@ -1,0 +1,461 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Métodos de evaluación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cuaderno cuadriculado; arriba, el índice de los 12 métodos ordenados por frecuencia en las revistas; abajo, la hoja del método elegido y la fila que genera */
+:root{
+  --bg:#eef2f6; --grid:#dbe3ec; --paper:#ffffff; --ink:#1b2a3a; --muted:#5a6b7d;
+  --accent:#2457a6; --accent-soft:#e3ecf9; --line:#cfd9e4; --ok:#1f7a4d; --ok-soft:#e1f2e8; --warn:#a4561a; --warn-soft:#f8eadf; --bar:#8a97a6;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111821; --grid:#1a2430; --paper:#172230; --ink:#e4ebf3; --muted:#9aabbd;
+  --accent:#7eaaf0; --accent-soft:#1f3150; --line:#2a3a4d; --ok:#5fc492; --ok-soft:#16372a; --warn:#e2a06a; --warn-soft:#3d2a1b; --bar:#5d6b7b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111821; --grid:#1a2430; --paper:#172230; --ink:#e4ebf3; --muted:#9aabbd;
+  --accent:#7eaaf0; --accent-soft:#1f3150; --line:#2a3a4d; --ok:#5fc492; --ok-soft:#16372a; --warn:#e2a06a; --warn-soft:#3d2a1b; --bar:#5d6b7b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(24px,5vw,32px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:21px;margin:0 0 6px;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.sub{color:var(--muted);margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0}
+.card.head{border-top:6px solid var(--accent)}
+.hint{font-size:13px;color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:6px;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+a.btn{text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+textarea{width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* índice */
+.index{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.index button{width:100%;display:grid;grid-template-columns:minmax(150px,210px) 1fr auto;gap:12px;align-items:center;border:1px solid transparent;background:none;color:var(--ink);padding:5px 8px;border-radius:6px;text-align:left}
+.index button:hover{background:var(--accent-soft)}
+.index button[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.index .nm{font-size:14px}
+.index .bar{height:14px;background:var(--bar);border-radius:2px}
+.index button[aria-current="true"] .bar{background:var(--accent)}
+.index .pc{font-family:var(--mono);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+.index .lk{font-family:var(--mono);font-size:10px;color:var(--ok);margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip.c{color:var(--ok);border-color:var(--ok)}
+.chip.w{color:var(--warn);border-color:var(--warn)}
+.leg-t{margin:12px 0 4px;font-size:13px}
+.legend{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:0;font-size:13px}
+.legend dt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600}
+.legend dd{margin:0;color:var(--muted)}
+@media (max-width:480px){.legend{grid-template-columns:1fr}.legend dd{margin-bottom:6px}}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500;background:var(--bg);font-size:13px}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.export table{font-family:var(--mono);font-size:12px}
+.export th,.export td{white-space:nowrap}
+.mono{font-family:var(--mono);font-size:13px}
+.log{font-family:var(--mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre;line-height:1.6}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}
+.opts label{display:flex;gap:6px;align-items:center}
+.mark{font-family:var(--mono);font-size:12px;margin-left:6px}
+.mark.ok{color:var(--ok)} .mark.ko{color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.stat .k{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.stat .v{font-family:var(--mono);font-size:19px;font-variant-numeric:tabular-nums}
+.essay{background:var(--bg);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px}
+.lv{display:flex;gap:4px}
+.lv button{width:34px;height:30px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;font-family:var(--mono)}
+.lv button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.cbx{width:20px;height:20px;accent-color:var(--accent)}
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:0}
+.figure{border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
+.figure svg{display:block;width:100%;height:auto}
+.post{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px}
+.post .who{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.ext{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.defs td.sg{font-family:var(--mono);font-size:12px;color:var(--accent);white-space:nowrap}
+#panel.part .res{display:none!important}
+.viewbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:8px 10px;border:1px dashed var(--line);border-radius:8px}
+.viewbar .who{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+[hidden]{display:none!important}
+@media (max-width:520px){.card{padding:18px 16px}.index button{grid-template-columns:1fr auto;}.index .bar{grid-column:1 / -1;order:3}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <section class="card head">
+    <h1>Métodos de evaluación</h1>
+    <p class="sub">Una hoja de ejemplo por método: qué ve quien participa o quien registra, cómo se codifica y qué fila pasa a la base de datos.</p>
+    <p style="margin-top:14px;font-size:1.35rem;font-weight:600">Elige un método</p>
+    <p class="hint" style="margin-top:2px">% de artículos empíricos de 2025 que usan cada método.</p>
+    <ul class="index" id="index"></ul>
+  </section>
+  <section class="card" id="panel" aria-live="polite"></section>
+  <p class="note">Datos e ítems ficticios, redactados para el curso. Los ejemplos de revista se citan en las diapositivas del Tema 1.</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function exp(cols){return `<h3>Fila que pasa a la base de datos</h3><div class="tablewrap export"><table><tr>${cols.map(c=>`<th>${esc(c[0])}</th>`).join("")}</tr><tr>${cols.map(c=>`<td>${c[1]===""||c[1]==null?"<em>(vacío)</em>":esc(c[1])}</td>`).join("")}</tr></table></div>`}
+const VN={"REL1": "aRelev01", "REL2": "aRelev02", "CON1": "aContr01", "CON2": "aContr02", "RET1": "aRetos01", "RET2": "aRetos02", "CUI1": "aCuida01", "CUI2": "aCuida02", "ESC_REL": "aEscRele", "ESC_CON": "aEscCont", "ESC_RET": "aEscReto", "ESC_CUI": "aEscCuid", "ESC_CALIDAD": "aEscCali", "ESC_PERD": "aEscPerd", "IT1": "aMates01", "IT2": "aMates02", "IT3": "aMates03", "IT4": "aMates04", "IT5": "aMates05", "IT6": "aMates06", "TEST_TOTAL": "aMatTota", "TEST_PCT": "aMatPorc", "PROD_TES": "aProTesi", "PROD_ARG": "aProArgu", "PROD_CON": "aProCont", "PROD_ORG": "aProOrga", "PROD_TOTAL": "aProTota", "N_SEG": "aEntNSeg", "ENT_AUT": "aEntAuto", "ENT_COM": "aEntComp", "ENT_REL": "aEntRela", "ENT_CON": "aEntCont", "ENT_OTR": "aEntOtro", "DIR_AUT": "aDirAuto", "DIR_COM": "aDirComp", "DIR_REL": "aDirRela", "DIR_CON": "aDirCont", "N_INTERVALOS": "aObsNInt", "OBS_CAL": "aObsCali", "OBS_CPO": "aObsCPos", "OBS_CNE": "aObsCNeg", "OBS_PER": "aObsPerm", "NOTA_MAT": "aNotaMat", "FALTAS": "aNumFalt", "APROBADO": "aAprobad", "MSJ_MIE": "aMsjMied", "MSJ_ESF": "aMsjEsfu", "MSJ_CAP": "aMsjCapa", "MSJ_TRA": "aMsjTran", "MSJ_NAD": "aMsjNada", "MSJ_OTR": "aMsjOtro", "MSJ_N": "aMsjNTot", "S1": "aTarSe01", "S2": "aTarSe02", "S3": "aTarSe03", "N_ENSAYOS": "aTarNEns", "TAREA_AUTO": "aTarAuto", "T_TEST": "aLogTTes", "ACIERTO": "aLogAcie", "FB_SEG": "aLogFbSg", "FB_LEE": "aLogFbLe", "REPITE": "aLogRepi", "N_FIJ": "aEyeNFij", "PRIMERA_AOI": "aEyePrim", "DWELL_PIZ_MS": "aDwelPiz", "DWELL_ALU_MS": "aDwelAlu", "DWELL_PUE_MS": "aDwelPue", "PCT_PIZ": "aPctPiza", "PCT_ALU": "aPctAlum", "PCT_PUE": "aPctPuer", "N_MSJ": "aForNMsj", "N_PRE": "aForPreg", "N_RES": "aForResp", "N_SOC": "aForSoci", "N_OFF": "aForOffT", "FC_BASE": "aFcBasal", "FC_TAREA": "aFcTarea", "FC_REACT": "aFcReact", "FC_PICO": "aFcPicoM", "FC_RECUP": "aFcRecup"};function vn(h){return VN[h]||h}
+const VD={"ID": "Código anónimo del participante", "CENTRO": "Código del centro", "EDUCADORA": "Código de la educadora", "AULA": "Código del aula", "GRUPO": "Grupo al que pertenece", "USUARIO": "Código del usuario en el foro", "aRelev01": "Ítem 1 de relevancia (escala 1–7)", "aRelev02": "Ítem 2 de relevancia (escala 1–7)", "aContr01": "Ítem 1 de control (escala 1–7); ítem inverso", "aContr02": "Ítem 2 de control (escala 1–7); ítem inverso", "aRetos01": "Ítem 1 de reto adecuado (escala 1–7)", "aRetos02": "Ítem 2 de reto adecuado (escala 1–7)", "aCuida01": "Ítem 1 de cuidado (escala 1–7)", "aCuida02": "Ítem 2 de cuidado (escala 1–7)", "aEscRele": "Media de la dimensión relevancia", "aEscCont": "Media de la dimensión control (sin invertir: más alto = más control)", "aEscReto": "Media de la dimensión reto adecuado", "aEscCuid": "Media de la dimensión cuidado", "aEscCali": "Puntuación global de calidad didáctica (media de los 8 ítems, con los de control invertidos)", "aEscPerd": "Número de ítems sin responder", "aMates01": "Ítem 1 del test de Matemáticas (1 = correcto, 0 = incorrecto o sin responder)", "aMates02": "Ítem 2 del test de Matemáticas (1 = correcto, 0 = incorrecto o sin responder)", "aMates03": "Ítem 3 del test de Matemáticas (1 = correcto, 0 = incorrecto o sin responder)", "aMates04": "Ítem 4 del test de Matemáticas (1 = correcto, 0 = incorrecto o sin responder)", "aMates05": "Ítem 5 del test de Matemáticas (1 = correcto, 0 = incorrecto o sin responder)", "aMates06": "Ítem 6 del test de Matemáticas (1 = correcto, 0 = incorrecto o sin responder)", "aMatTota": "Puntuación total del test (aciertos, de 0 a 6)", "aProTesi": "Criterio tesis de la rúbrica (0–3, puntuación final)", "aProArgu": "Criterio argumentos (0–3, puntuación final)", "aProCont": "Criterio contraargumento (0–3, puntuación final)", "aProOrga": "Criterio organización (0–3, puntuación final)", "aProTota": "Puntuación total del texto (0–12); vacía si falta consenso", "aProAcue": "Criterios en los que coinciden las dos juezas (de 4)", "aEntNSeg": "Número de unidades de significado de la entrevista", "aEntAuto": "Número de unidades de apoyo a la autonomía", "aEntComp": "Número de unidades de apoyo a la competencia", "aEntRela": "Número de unidades de apoyo a la relación", "aEntCont": "Número de unidades de control", "aEntOtro": "Número de unidades de otros temas", "aDirAuto": "Proporción de unidades de apoyo a la autonomía", "aDirComp": "Proporción de unidades de apoyo a la competencia", "aDirRela": "Proporción de unidades de apoyo a la relación", "aDirCont": "Proporción de unidades de control", "aObsNInt": "Número de intervalos observados", "aObsCali": "Proporción de intervalos con calidez y apoyo", "aObsCPos": "Proporción de intervalos con control positivo", "aObsCNeg": "Proporción de intervalos con control negativo", "aObsPerm": "Proporción de intervalos con permisividad", "aObsAcue": "Acuerdo entre los dos observadores (proporción de casillas coincidentes)", "aNotaMat": "Nota de Matemáticas en la 2.ª evaluación (0–10)", "aNumFalt": "Número de faltas de asistencia", "aAprobad": "Aprobado (1 = nota ≥ 5; 0 = suspenso)", "aMsjMied": "Menciona mensajes de miedo (1 = sí, 0 = no)", "aMsjEsfu": "Menciona mensajes de esfuerzo (1 = sí, 0 = no)", "aMsjCapa": "Menciona mensajes de capacidad (1 = sí, 0 = no)", "aMsjTran": "Menciona mensajes tranquilizadores (1 = sí, 0 = no)", "aMsjNada": "Dice que no le dicen nada (1 = sí, 0 = no)", "aMsjOtro": "Menciona otros mensajes (1 = sí, 0 = no)", "aMsjNTot": "Número total de mensajes de la respuesta", "aTarSe01": "Puntuación en la sección 1 (0–20)", "aTarSe02": "Puntuación en la sección 2 (0–20)", "aTarSe03": "Puntuación en la sección 3 (0–20)", "aTarNEns": "Número de ensayos realizados (de 30)", "aTarAuto": "Puntuación total de autorregulación (0–60); perdido si abandona", "aLogTTes": "Tiempo en el primer test (segundos)", "aLogAcie": "Proporción de aciertos en el primer test", "aLogFbSg": "Tiempo con el feedback abierto (segundos)", "aLogFbLe": "Lee el feedback (1 = 10 s o más; 0 = menos)", "aLogRepi": "Repite el ejercicio (1 = sí, 0 = no)", "aEyeNFij": "Número de fijaciones", "aEyePrim": "Área de interés de la primera fijación", "aDwelPiz": "Tiempo total mirando la pizarra (ms)", "aDwelAlu": "Tiempo total mirando al alumnado (ms)", "aDwelPue": "Tiempo total mirando la puerta (ms)", "aPctPiza": "Proporción del tiempo de mirada en la pizarra", "aPctAlum": "Proporción del tiempo de mirada en el alumnado", "aPctPuer": "Proporción del tiempo de mirada en la puerta", "aForNMsj": "Número de mensajes publicados", "aForPreg": "Número de mensajes de pregunta", "aForResp": "Número de mensajes de respuesta o ayuda", "aForSoci": "Número de mensajes de apoyo social", "aForOffT": "Número de mensajes fuera de tema", "aFcBasal": "Frecuencia cardiaca media en reposo (lpm)", "aFcTarea": "Frecuencia cardiaca media durante la tarea (lpm)", "aFcReact": "Reactividad: media en la tarea − media en reposo (lpm)", "aFcPicoM": "Frecuencia cardiaca máxima durante la tarea (lpm)", "aFcRecup": "Frecuencia cardiaca media en la recuperación (lpm)"};
+function legend(heads){const it=heads.map(vn).filter(h=>VD[h]);return it.length?`<h4 class="leg-t">Qué significa cada variable</h4><dl class="legend">${it.map(h=>`<dt>${esc(h)}</dt><dd>${esc(VD[h])}</dd>`).join("")}</dl>`:""}
+function statsHTML(a){return `<div class="stats">${a.map(([k,v])=>`<div class="stat"><div class="k">${esc(vn(k))}</div><div class="v">${esc(v)}</div></div>`).join("")}</div>`}
+const fx=(x,d=2)=>Number.isFinite(x)?x.toFixed(d):"";
+
+const M=[
+ {id:"cuestionario",nm:"Cuestionario o escala",pc:80,chips:[["Activo"],["Cerrado"],["Sin respuesta correcta"]]},
+ {id:"test",nm:"Test de rendimiento",pc:44,chips:[["Activo"],["Cerrado"],["Con respuesta correcta","c"]]},
+ {id:"producciones",nm:"Producciones evaluadas",pc:31,chips:[["Activo"],["Abierto"],["Correcta por grados","c"]]},
+ {id:"entrevista",nm:"Entrevista o grupo focal",pc:19,chips:[["Activo"],["Abierto"],["Sin respuesta correcta"]]},
+ {id:"observacion",nm:"Observación (vídeo/campo)",pc:16,chips:[["Pasivo","w"],["Abierto"],["Sin respuesta correcta"]]},
+ {id:"registros",nm:"Notas y registros",pc:15,chips:[["Pasivo","w"],["Cerrado"],["Depende del dato"]]},
+ {id:"pregunta",nm:"Pregunta abierta",pc:12,chips:[["Activo"],["Abierto"],["Sin respuesta correcta"]]},
+ {id:"tarea",nm:"Tarea conductual",pc:8,chips:[["Activo"],["Cerrado"],["Con respuesta correcta","c"]]},
+ {id:"log",nm:"Registro digital (log)",pc:5,chips:[["Pasivo","w"],["Cerrado"],["Depende del dato"]]},
+ {id:"eyetracking",nm:"Eye-tracking",pc:4,chips:[["Pasivo","w"],["Registro continuo"],["Sin respuesta correcta"]]},
+ {id:"foros",nm:"Redes sociales / foros",pc:4,chips:[["Pasivo","w"],["Abierto"],["Sin respuesta correcta"]]},
+ {id:"psicofisiologia",nm:"Psicofisiología (FC)",pc:2,chips:[["Pasivo","w"],["Registro continuo"],["Sin respuesta correcta"]]}];
+$("#index").innerHTML=M.map(m=>`<li><button type="button" data-id="${m.id}"><span class="nm">${m.nm}</span><span class="bar" style="width:${m.pc}%"></span><span class="pc">${m.pc} %</span></button></li>`).join("");
+
+function defsHTML(title,rows){return `<h3>${title}</h3><div class="tablewrap"><table class="defs"><tr><th>Código</th><th>Categoría</th><th>Definición</th><th>Ejemplo</th></tr>${rows.map(r=>`<tr><td class="sg">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</table></div>`}
+const DEFS={
+ escala:[["REL","Relevancia de la enseñanza","El profesorado usa contenidos y actividades útiles e interesantes","«Explica cómo se aplican los contenidos en la vida real»"],["CON","Lenguaje controlador","El profesorado se dirige al alumnado con un lenguaje rígido y directivo (ítems inversos en la puntuación global)","«Da órdenes sin dejar margen para opinar»"],["RET","Reto óptimo","El profesorado tiene en cuenta el nivel del alumnado al asignar actividades","«Adapta las tareas a lo que cada estudiante es capaz de hacer»"],["CUI","Cuidado","El profesorado cuida al alumnado y le presta atención","«Se preocupa por cómo nos va»"]],
+ pregunta:[["1 · MIE","Miedo","Resalta la importancia del examen y genera ansiedad o presión ante el posible fracaso","«Que si suspendemos nos jugamos el curso»"],["2 · ESF","Esfuerzo","Busca aumentar el esfuerzo, la persistencia o la organización del tiempo","«Que estudiemos un poco cada día»"],["3 · CAP","Capacidad","Refuerza la confianza y transmite expectativas positivas de éxito","«Que confía en que podemos aprobar»"],["4 · TRA","Tranquilizador","Reduce la amenaza y el miedo al fracaso con apoyo emocional u optimismo","«Que un examen no define quién eres»"],["5 · NAD","Nada","Indica que el profesorado no transmite ningún mensaje","«No nos dice nada»"],["6 · OTR","Otros","Respuesta vaga o irrelevante que no encaja en las demás","«Que traigamos bolígrafo»"]],
+ entrevista:[["1 · AUT","Apoyo a la autonomía","Ofrece opciones, explica las razones y tiene en cuenta la opinión del profesorado","«Cada tutora decide cómo lleva el proyecto a su aula»"],["2 · COM","Apoyo a la competencia","Facilita formación, recursos y retroalimentación para que el profesorado se sienta capaz","«Busco formación en el CEP para el equipo de Infantil»"],["3 · REL","Apoyo a la relación","Muestra interés, cercanía y cuidado hacia el profesorado","«Me paso por las aulas de Infantil casi todos los días»"],["4 · CON","Control","Impone, presiona o usa un lenguaje exigente o amenazante","«Los plazos los marco yo y no se mueven»"],["5 · OTR","Otros","Respuesta vaga o irrelevante que no encaja en las demás","«Eso lo lleva la jefatura de estudios»"]],
+ observacion:[["CAL","Calidez y apoyo","Muestra afecto, sensibilidad y atención a lo que el niño o niña siente o hace","Se agacha y le pregunta qué está construyendo"],["CPO","Control positivo","Dirige con estructura: anticipa, explica normas y pone límites de forma constructiva","Avisa de que en cinco minutos toca recoger"],["CNE","Control negativo","Dirige con amenazas, gritos, castigos o humillaciones","«Si no te sientas, no sales al patio»"],["PER","Permisividad","No regula ni pone límites cuando la situación lo requiere","Un niño se sube a la mesa y no interviene"]],
+ foros:[["PRE","Pregunta","Pide información o ayuda sobre la asignatura","«¿Hay que citar en APA 7?»"],["RES","Respuesta o ayuda","Da información, explica o remite a un recurso de la asignatura","«Está en la guía, página 4»"],["SOC","Apoyo social","Agradece, anima o expresa afecto, sin contenido de la asignatura","«Gracias, me has salvado»"],["OFF","Fuera de tema","Mensaje que no tiene relación con la asignatura","«¿Alguien vio el partido ayer?»"]]};
+
+/* ---------- utilidades comunes: selector de participante y base completa ---------- */
+const SEL={esc:"E001",test:"E001",prod:"E014",ent:"C01",obs:"ED07",reg:"2B",tar:"N001",log:"L1027",eye:"D03",foro:"U07",hr:"P05"};
+function picker(key,ids,labels,lab){const cur=SEL[key];return `<div class="row" style="margin-top:6px"><label class="hint" for="pk-${key}">${lab||"Participante"}:</label><select id="pk-${key}" data-act="pick" data-k="${key}">${ids.map(k=>`<option value="${k}" ${k===cur?"selected":""}>${esc(labels&&labels[k]?labels[k]:k)}</option>`).join("")}</select><button class="btn" type="button" data-act="pick-step" data-k="${key}" data-d="-1" aria-label="Anterior">←</button><button class="btn" type="button" data-act="pick-step" data-k="${key}" data-d="1" aria-label="Siguiente">→</button><span class="hint">${ids.indexOf(cur)+1} de ${ids.length}</span></div>`}
+function allTable(title,heads,rows,cur,total){return `<h3>${title}</h3><div class="tablewrap export"><table><tr>${heads.map(h=>`<th>${esc(vn(h))}</th>`).join("")}</tr>${rows.map(r=>`<tr${r[0]===cur?' style="background:var(--accent-soft)"':""}>${r.map(v=>`<td>${v===""||v==null?"<em>(vacío)</em>":esc(v)}</td>`).join("")}</tr>`).join("")}${total?`<tr>${total.map(v=>`<th>${esc(v)}</th>`).join("")}</tr>`:""}</table></div>${legend(heads)}<p class="hint" style="margin-top:6px">La fila resaltada es la del participante que estás viendo. Si cambias sus respuestas o su codificación, la tabla se actualiza.</p>`}
+const IDS={};
+
+/* ---------- 1. CUESTIONARIO O ESCALA ---------- */
+const ESC_IT=[["REL1","Mi profesor/a explica cómo se pueden aplicar los contenidos en la vida real."],["CON1","Mi profesor/a nos habla con un tono de «tienes que» casi siempre."],["RET1","Mi profesor/a propone actividades de una dificultad adecuada a mi nivel."],["CUI1","Mi profesor/a se preocupa por cómo nos va."],["REL2","Mi profesor/a explica por qué es importante lo que vamos a trabajar."],["CON2","Mi profesor/a da órdenes sin dejar margen para opinar."],["RET2","Mi profesor/a adapta las tareas a lo que cada estudiante es capaz de hacer."],["CUI2","Mi profesor/a nos trata con respeto y cercanía."]];
+const LIK7=["Totalmente en desacuerdo","Bastante en desacuerdo","Algo en desacuerdo","Ni de acuerdo ni en desacuerdo","Algo de acuerdo","Bastante de acuerdo","Totalmente de acuerdo"];
+const ESCD={E001:[6,2,5,6,7,3,4,null],E002:[5,3,5,5,6,3,5,5],E003:[4,6,4,4,4,6,3,4],E004:[6,2,6,5,6,2,5,6],E005:[3,3,3,3,2,4,2,3],E006:[4,6,3,3,4,7,3,4],E007:[7,1,6,6,7,2,6,7],E008:[6,4,5,6,6,3,5,6],E009:[5,3,5,6,5,3,5,5],E010:[3,6,4,4,4,6,4,4],E011:[6,4,6,5,5,4,6,5],E012:[4,4,5,4,5,5,4,4]};
+IDS.esc=Object.keys(ESCD);
+const DIMS=["REL","CON","RET","CUI"];
+function escScores(a){
+  const mean=d=>{const v=ESC_IT.map((it,i)=>it[0].startsWith(d)?a[i]:null).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:NaN};
+  const all=a.map((v,i)=>v==null?null:(ESC_IT[i][0].startsWith("CON")?8-v:v)).filter(x=>x!=null);
+  return {m:Object.fromEntries(DIMS.map(d=>[d,mean(d)])),glob:all.length?all.reduce((x,y)=>x+y,0)/all.length:NaN,perd:a.filter(x=>x==null).length};
+}
+function renderEsc(){
+  const a=ESCD[SEL.esc], sc=escScores(a);
+  return `<p>Escala breve de calidad didáctica que responde el alumnado de ESO sobre su profesor o profesora de Matemáticas. Cada ítem describe una conducta concreta y se responde de 1 (totalmente en desacuerdo) a 7 (totalmente de acuerdo).</p>
+  ${picker("esc",IDS.esc)}
+  <p class="lbl" style="margin:12px 0 4px;font-weight:700">Piensa en tu profesor o profesora de Matemáticas y valora cada afirmación.</p>
+  ${ESC_IT.map(([c,t],i)=>`<div class="q"><div><b>${i+1}.</b> ${t} ${resView?`<span class="chip ${c.startsWith("CON")?"w":""}">${vn(c)}${c.startsWith("CON")?" · inverso":""}</span>`:""}</div><div class="opts">${[1,2,3,4,5,6,7].map(v=>`<label title="${LIK7[v-1]}"><input type="radio" name="esc${c}" data-esc="${i}" value="${v}" ${a[i]===v?"checked":""}> ${v}</label>`).join("")}</div></div>`).join("")}
+  <p class="hint">1 = Totalmente en desacuerdo · 7 = Totalmente de acuerdo</p>
+  <div class="res"><h3>Puntuaciones de ${SEL.esc}</h3>${statsHTML([...DIMS.map(d=>["ESC_"+d,fx(sc.m[d])||"—"]),["ESC_CALIDAD",fx(sc.glob)||"—"],["ESC_PERD",sc.perd]])}
+  <p class="hint" style="margin-top:8px">Media por dimensión. aEscCont se calcula sin invertir (más alto = más control); en la puntuación global aEscCali los ítems CON se invierten (8 − x). Un ítem sin responder queda vacío, nunca 0.</p>
+  ${allTable(`Base de datos · todos los participantes (${IDS.esc.length})`,["ID",...ESC_IT.map(i=>i[0]),...DIMS.map(d=>"ESC_"+d),"ESC_CALIDAD","ESC_PERD"],IDS.esc.map(id=>{const r=ESCD[id],s=escScores(r);return [id,...r.map(v=>v??""),...DIMS.map(d=>fx(s.m[d])),fx(s.glob),s.perd]}),SEL.esc)}
+  ${defsHTML("Dimensiones de la escala",DEFS.escala)}</div>`;
+}
+
+/* ---------- 2. TEST ---------- */
+const TEST=[
+ {q:"Un pantalón cuesta 40 € y está rebajado un 25 %. ¿Cuánto cuesta ahora?",o:["10 €","15 €","30 €","35 €"],k:2},
+ {q:"Resuelve: 3x − 5 = 16. ¿Cuánto vale x?",o:["3","7","11/3","21"],k:1},
+ {q:"Una receta usa 3 huevos para 4 personas. ¿Cuántos huevos hacen falta para 12 personas?",o:["6","9","12","15"],k:1},
+ {q:"¿Cuál es el área de un rectángulo de 6 cm de largo y 2,5 cm de ancho?",o:["8,5 cm²","15 cm²","17 cm²","12 cm²"],k:1},
+ {q:"En una clase hay 12 chicas y 18 chicos. ¿Qué porcentaje son chicas?",o:["12 %","40 %","60 %","66 %"],k:1},
+ {q:"Si a = −2, ¿cuánto vale a² − 3a?",o:["−2","2","10","−10"],k:2}];
+const TESTD={E001:[2,1,0,1,1,null],E002:[2,1,1,1,1,2],E003:[1,1,1,0,1,0],E004:[2,1,1,1,1,2],E005:[0,0,1,2,2,null],E006:[1,3,1,1,2,0],E007:[2,1,1,1,1,2],E008:[2,1,1,0,1,3],E009:[2,2,1,1,1,2],E010:[3,0,0,1,2,1],E011:[2,1,1,1,0,2],E012:[2,1,3,1,1,0]};
+IDS.test=Object.keys(TESTD);
+const testSc=a=>TEST.map((t,i)=>a[i]==null?0:(a[i]===t.k?1:0));
+function renderTest(){
+  const a=TESTD[SEL.test], sc=TEST.map((t,i)=>a[i]==null?null:(a[i]===t.k?1:0));
+  const tot=sc.reduce((x,y)=>x+(y||0),0), n=sc.filter(x=>x!=null).length;
+  const rows=IDS.test.map(id=>{const s=testSc(TESTD[id]);return [id,...s,s.reduce((x,y)=>x+y,0)]});
+  return `<p>Prueba breve de Matemáticas de 2.º de ESO, como pre-test o post-test de una intervención. Cada ítem tiene una sola respuesta correcta y se corrige con una clave.</p>
+  ${picker("test",IDS.test)}
+  <div style="margin-top:8px">${TEST.map((t,i)=>`<div class="q"><div><b>${i+1}.</b> ${t.q} ${resView&&sc[i]!=null?`<span class="mark ${sc[i]?"ok":"ko"}">${sc[i]?"✓ 1":"✗ 0"}</span>`:""}${resView&&sc[i]==null?'<span class="mark ko">sin responder → 0</span>':""}</div><div class="opts">${t.o.map((o,j)=>`<label><input type="radio" name="t${i}" data-q="${i}" value="${j}" ${a[i]===j?"checked":""}> ${String.fromCharCode(97+j)}) ${o}</label>`).join("")}</div></div>`).join("")}</div>
+  <div class="res"><h3>Corrección de ${SEL.test} con la clave</h3>${statsHTML([["Respondidos",`${n} / 6`],["TEST_TOTAL",`${tot} / 6`],["TEST_PCT",fx(tot/6*100,0)+" %"]])}
+  <p class="hint" style="margin-top:8px">Decisión que hay que fijar antes: un ítem sin responder se puntúa 0 (no sabe) o queda vacío (no lo vio). Aquí se puntúa 0.</p>
+  ${allTable(`Base de datos · todos los participantes (${IDS.test.length})`,["ID","IT1","IT2","IT3","IT4","IT5","IT6","TEST_TOTAL"],rows,SEL.test,["% acierto",...[0,1,2,3,4,5].map(i=>fx(rows.reduce((x,r)=>x+r[i+1],0)/rows.length*100,0)+" %"),fx(rows.reduce((x,r)=>x+r[7],0)/rows.length,1)])}
+  <p class="hint">La última fila da el porcentaje de acierto de cada ítem (su dificultad) y la media del total.</p></div>`;
+}
+
+/* ---------- 3. PRODUCCIONES ---------- */
+const RUB=[["TES","Tesis","Toma una postura clara y la mantiene"],["ARG","Argumentos","Da razones pertinentes y las desarrolla con ejemplos"],["CON","Contraargumento","Reconoce una objeción y la responde"],["ORG","Organización","Usa conectores y una conclusión que retoma la tesis"]];
+const LVL=["0 · No aparece","1 · Incipiente","2 · Adecuado","3 · Excelente"];
+const PRODD={
+ E014:{t:"Yo creo que no se deberían prohibir los móviles en clase. Primero porque los podemos usar para buscar información cuando el profe lo dice, por ejemplo en ciencias buscamos vídeos del sistema solar. Además muchos padres quieren poder hablar con sus hijos. Es verdad que algunos se distraen con las redes, pero eso se puede arreglar con normas. Por eso pienso que hay que enseñar a usarlos bien y no prohibirlos.",A:[3,2,2,2],B:[3,1,2,2],C:[null,2,null,null]},
+ E015:{t:"Los móviles deberían prohibirse porque la gente no atiende. Yo lo he visto en mi clase. Además se copian en los exámenes.",A:[3,1,0,1],B:[3,1,0,0],C:[null,null,null,1]},
+ E016:{t:"Pienso que depende. Hay cosas buenas y malas, como buscar información o distraerse. Los profesores tienen que decidir.",A:[1,1,1,1],B:[0,1,1,1],C:[1,null,null,null]},
+ E017:{t:"Estoy a favor de permitirlos con normas claras. En primer lugar, sirven para aprender: usamos aplicaciones de idiomas y calculadoras científicas. En segundo lugar, hay alumnos que necesitan avisar a su familia. Algunos dirán que distraen, y es cierto, pero si el móvil está en la mochila hasta que el profesor lo pida, ese problema desaparece. En conclusión, mejor enseñar a usarlos que prohibirlos.",A:[3,3,3,3],B:[3,3,2,3],C:[null,null,3,null]},
+ E018:{t:"no se. a mi me gusta el movil pero mi madre dice que no lo lleve al insti",A:[0,0,0,0],B:[0,1,0,0],C:[null,0,null,null]}};
+IDS.prod=Object.keys(PRODD);
+function prodFin(d){const fin=RUB.map((r,i)=>d.A[i]===d.B[i]?d.A[i]:(d.C[i]??null)); return {fin,ag:RUB.filter((r,i)=>d.A[i]===d.B[i]).length,tot:fin.every(x=>x!=null)?fin.reduce((a,b)=>a+b,0):""}}
+function renderProd(){
+  const d=PRODD[SEL.prod], {fin,ag,tot}=prodFin(d);
+  const lvBtns=(arr,who,i)=>`<span class="lv" role="group" aria-label="Jueza ${who}, ${RUB[i][1]}">${[0,1,2,3].map(v=>`<button type="button" data-act="prod" data-who="${who}" data-i="${i}" data-v="${v}" aria-pressed="${arr[i]===v}">${v}</button>`).join("")}</span>`;
+  const rows=IDS.prod.map(id=>{const r=prodFin(PRODD[id]);return [id,...r.fin.map(x=>x??""),r.tot,`${r.ag}/4`]});
+  const allAg=IDS.prod.reduce((a,id)=>a+prodFin(PRODD[id]).ag,0);
+  return `<p>El alumnado de 1.º de ESO escribe un texto argumentativo breve: «¿Deberían prohibirse los móviles en clase?». Dos juezas puntúan cada texto con la misma rúbrica, sin ver la puntuación de la otra.</p>
+  ${picker("prod",IDS.prod)}
+  <div class="essay" style="margin-top:8px"><span class="mono" style="color:var(--muted)">${SEL.prod} ·</span> ${esc(d.t)}</div>
+  <div class="res"><h3>Rúbrica (0–3 por criterio)</h3><p class="hint">${LVL.join(" · ")}</p>
+  <div class="tablewrap"><table><tr><th>Criterio</th><th>Jueza A</th><th>Jueza B</th><th>Final</th></tr>${RUB.map((r,i)=>{const same=d.A[i]===d.B[i];return `<tr><td><b>${r[1]}</b> <span class="mono" style="color:var(--muted)">${r[0]}</span><br><span class="hint">${r[2]}</span></td><td>${lvBtns(d.A,"A",i)}</td><td>${lvBtns(d.B,"B",i)}</td><td>${same?`<span class="mono">${d.A[i]}</span>`:`<select data-act="prod-cons" data-i="${i}" aria-label="Consenso ${r[1]}"><option value="">Consenso…</option>${[0,1,2,3].map(v=>`<option ${d.C[i]===v?"selected":""}>${v}</option>`).join("")}</select>`}</td></tr>`}).join("")}</table></div>
+  ${statsHTML([["Acuerdo exacto",`${ag} / 4 criterios`],["PROD_TOTAL",tot===""?"falta consenso":`${tot} / 12`]])}
+  ${allTable(`Base de datos · todos los textos (${IDS.prod.length})`,["ID",...RUB.map(r=>"PROD_"+r[0]),"PROD_TOTAL","aProAcue"],rows,SEL.prod)}
+  <p class="hint">Acuerdo exacto en el conjunto: ${allAg} de ${IDS.prod.length*4} puntuaciones (${fx(allAg/(IDS.prod.length*4)*100,0)} %).</p></div>`;
+}
+
+/* ---------- 4. ENTREVISTA ---------- */
+const GUION=[["Apertura","Cuéntame cómo es un día normal tuyo como director o directora."],["Apertura","¿Qué proyectos tiene ahora el ciclo de Educación Infantil?"],["AUT","Cuando propones un proyecto nuevo, ¿cómo decides con las tutoras y tutores cómo se va a llevar a cabo?"],["AUT","¿Qué margen tienen para cambiar lo que les propones?"],["COM","¿Qué haces para que se sientan capaces de sacar adelante el proyecto?"],["COM","¿Cómo les haces saber si lo están haciendo bien o mal?"],["REL","¿Cómo es tu relación con el equipo de Infantil?"],["REL","¿Qué haces cuando alguien lo está pasando mal?"],["CON","¿Hay momentos en que tienes que exigir? ¿Cómo lo haces?"],["CON","¿Qué pasa cuando alguien no cumple lo acordado?"],["Profundización","¿Puedes ponerme un ejemplo concreto?"],["Profundización","¿Qué pasó después?"],["Cierre","Si tuvieras que aconsejar a un director o directora nuevo, ¿qué le dirías para implicar al equipo de Infantil?"],["Cierre","¿Quieres añadir algo que no te haya preguntado?"]];
+const ECATS=[null,["Apoyo a la autonomía","AUT"],["Apoyo a la competencia","COM"],["Apoyo a la relación","REL"],["Control","CON"],["Otros","OTR"]];
+const ENTD={
+ C01:[["Les explico por qué proponemos el proyecto y les pido su opinión",1],["Busco formación en el CEP para el equipo de Infantil",2],["Me paso por las aulas de Infantil casi todos los días",3],["Los plazos los marco yo y no se mueven",4],["El ciclo de Infantil elige qué rincones se trabajan",1],["En las reuniones de ciclo comentamos qué ha funcionado",2],["Eso lo lleva la jefatura de estudios",5],["Cuando alguien lo está pasando mal, hablo con esa persona",3],["Les dejo margen para organizar los tiempos del aula",1],["Reviso que todas hagan lo mismo en el aula",4]],
+ C02:[["Los proyectos vienen de la Consejería y se aplican como vienen",4],["Si alguien quiere hacer algo distinto, que lo proponga en la CCP",1],["Mando los materiales del curso del CEP a todo el claustro",2],["Al final del trimestre les digo qué indicadores no se han cumplido",4],["Con el claustro me llevo bien, pero no me meto en lo personal",3],["Los plazos son los que son y no los muevo",4],["Quien no entrega la memoria, sale en el informe de final de curso",4],["Aquí cada uno sabe lo que tiene que hacer",5]],
+ C03:[["Antes de lanzar nada pregunto al ciclo qué necesita",1],["Cada equipo elige cómo organiza las sesiones del proyecto",1],["Organizamos formación en el propio centro con compañeras que ya lo hacen",2],["Les doy ejemplos de lo que ha funcionado en otros colegios",2],["Me paso por la sala de profesorado todos los recreos",3],["Cuando alguien está de baja, le escribo para saber cómo está",3],["Quiero que se sientan parte de un equipo",3],["Llevo poco en el cargo y todavía estoy aprendiendo",5]],
+ C04:[["Les explico qué se pretende y dejo que propongan cómo hacerlo",1],["Reviso las programaciones una a una",4],["Les libero una hora para preparar materiales",2],["Celebramos juntas lo que sale bien",3],["Si alguien no cumple, hablamos en privado",3],["Hay cosas que no se negocian, como los horarios",4],["Depende del curso",5]]};
+IDS.ent=Object.keys(ENTD);
+function entRow(id){const u=ENTD[id],n=u.length,c=[0,0,0,0,0,0];u.forEach(x=>c[x[1]]++);const p=k=>n?(c[k]/n).toFixed(2):"";return [id,n,c[1],c[2],c[3],c[4],c[5],p(1),p(2),p(3),p(4)]}
+function renderEnt(){
+  const units=ENTD[SEL.ent], r=entRow(SEL.ent);
+  return `<p>Entrevista semiestructurada al director o directora de un colegio sobre lo que hace para que el profesorado de Infantil se implique en los proyectos del centro. Se graba, se transcribe y se divide en unidades de significado, que se codifican con un libro de códigos. Un grupo focal sigue el mismo procedimiento, pero cada unidad lleva además el código de quien habla.</p>
+  <h3>Guion</h3><div class="tablewrap"><table><tr><th>Bloque</th><th>Pregunta</th></tr>${GUION.map(g=>`<tr><td class="mono">${g[0]}</td><td>${g[1]}</td></tr>`).join("")}</table></div>
+  ${picker("ent",IDS.ent,null,"Centro (director o directora)")}
+  <h3>Transcripción de ${SEL.ent} (fragmentos)</h3><ul style="margin:0;padding-left:18px">${units.map(u=>`<li>«${esc(u[0])}»</li>`).join("")}</ul>
+  <div class="res"><h3>Hoja de codificación · ${SEL.ent}</h3>
+  <div class="row"><textarea id="entTexto" rows="2" placeholder="Nueva unidad: un fragmento con una sola idea"></textarea></div>
+  <div class="row" style="margin-top:6px"><select id="entCod" aria-label="Categoría">${ECATS.slice(1).map((c,i)=>`<option value="${i+1}">${i+1} · ${c[0]} (${c[1]})</option>`).join("")}</select><button class="btn" type="button" data-act="ent-add">Añadir unidad</button></div>
+  <div class="tablewrap" style="margin-top:8px"><table><tr><th class="num">Seg</th><th>Unidad</th><th>Categoría</th><th></th></tr>${units.length?units.map((u,i)=>`<tr><td class="num">${i+1}</td><td>${esc(u[0])}</td><td><select data-act="ent-cod" data-i="${i}" aria-label="Categoría de la unidad ${i+1}">${ECATS.slice(1).map((c,j)=>`<option value="${j+1}" ${u[1]===j+1?"selected":""}>${c[1]}</option>`).join("")}</select></td><td><button class="btn" type="button" data-act="ent-del" data-i="${i}">Quitar</button></td></tr>`).join(""):'<tr><td colspan="4" class="hint">Sin unidades.</td></tr>'}</table></div>
+  <h3>Variables de ${SEL.ent}</h3>${statsHTML([["N_SEG",r[1]],["DIR_AUT",r[7]||"—"],["DIR_COM",r[8]||"—"],["DIR_REL",r[9]||"—"],["DIR_CON",r[10]||"—"]])}
+  <p class="hint" style="margin-top:8px">Como las entrevistas duran distinto, cada categoría se expresa como proporción del total de unidades.</p>
+  ${allTable(`Base de datos · todos los centros (${IDS.ent.length})`,["CENTRO","N_SEG","ENT_AUT","ENT_COM","ENT_REL","ENT_CON","ENT_OTR","DIR_AUT","DIR_COM","DIR_REL","DIR_CON"],IDS.ent.map(entRow),SEL.ent)}
+  ${defsHTML("Libro de códigos",DEFS.entrevista)}</div>`;
+}
+
+/* ---------- 5. OBSERVACIÓN ---------- */
+const OBS_C=[["CAL","Calidez y apoyo"],["CPO","Control positivo"],["CNE","Control negativo"],["PER","Permisividad"]];
+const OBSD={
+ ED07:{aula:"G2-03",d:["La educadora se agacha junto a Leo y le pregunta qué está construyendo.","Dos niños discuten por un camión; la educadora les propone turnos de dos minutos.","Recoge los juguetes sin decir nada mientras el grupo sigue jugando.","«¡Te he dicho que no se tira arena! ¡Sal ahora mismo del arenero!»","Abraza a Aya, que llora porque se ha caído, y le pregunta dónde le duele.","Explica que en cinco minutos toca recoger y señala el reloj de arena.","Un niño se sube a la mesa; la educadora mira y sigue hablando por teléfono.","Felicita a Sara por haber ayudado a recoger: «Gracias, así acabamos antes».","«Si no te sientas, no sales al patio»; el niño se sienta llorando.","Canta la canción de recoger y todos guardan las piezas con ella."],
+  A:[[1,0,0,0],[0,1,0,0],[0,0,0,1],[0,0,1,0],[1,0,0,0],[0,1,0,0],[0,0,0,1],[1,1,0,0],[0,0,1,0],[0,1,0,0]],B:[[1,0,0,0],[0,1,0,0],[0,0,0,1],[0,0,1,0],[1,0,0,0],[0,1,0,0],[0,0,0,0],[1,0,0,0],[0,0,1,0],[1,1,0,0]]},
+ ED08:{aula:"G1-01",d:["Saluda a cada niño por su nombre al entrar.","Anuncia «ahora vamos a lavarnos las manos» y canta la canción.","Dos niñas se pelean por un cubo; mira y no interviene.","Se sienta en el suelo y juega a las construcciones con tres niños.","«¡Basta ya! ¡A la silla de pensar!»","Explica con un dibujo los pasos para ponerse el abrigo.","Consuela a un niño que echa de menos a su madre.","Un niño tira comida al suelo; ella sigue preparando la merienda.","Elogia: «Qué bien has guardado los colores».","Recuerda la norma: «Las piezas se quedan en la alfombra»."],
+  A:[[1,0,0,0],[0,1,0,0],[0,0,0,1],[1,0,0,0],[0,0,1,0],[0,1,0,0],[1,0,0,0],[0,0,0,1],[1,1,0,0],[0,1,0,0]],B:[[1,0,0,0],[0,1,0,0],[0,0,0,1],[1,0,0,0],[0,0,1,0],[0,1,0,0],[1,0,0,0],[0,0,0,0],[1,0,0,0],[0,1,0,0]]},
+ ED09:{aula:"G2-05",d:["«Silencio. Todos sentados ya.»","Reparte las fichas sin explicar la actividad.","Le quita el juguete a un niño que no atiende.","Explica qué hay que hacer con un ejemplo en la pizarra.","Sonríe a una niña que le enseña su dibujo.","«Como sigas así, no sales al patio.»","Varios niños corren por el aula; no dice nada.","Ayuda a un niño a recortar guiándole la mano.","«Te lo he dicho mil veces.»","Anuncia el cambio de actividad con la campana."],
+  A:[[0,0,1,0],[0,0,0,0],[0,0,1,0],[0,1,0,0],[1,0,0,0],[0,0,1,0],[0,0,0,1],[1,1,0,0],[0,0,1,0],[0,1,0,0]],B:[[0,0,1,0],[0,0,0,1],[0,0,1,0],[0,1,0,0],[1,0,0,0],[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,0,1,0],[0,1,0,0]]}};
+IDS.obs=Object.keys(OBSD);
+const obsPct=(A,c)=>A.reduce((a,r)=>a+r[c],0)/A.length;
+function obsAgree(d){let ag=0,ce=0;d.A.forEach((r,i)=>r.forEach((v,c)=>{ce++;if(v===d.B[i][c])ag++}));return [ag,ce]}
+function renderObs(){
+  const d=OBSD[SEL.obs], [agree,cells]=obsAgree(d);
+  return `<p>Observación de vídeos de 5 minutos de educadoras en aulas de 1 y 2 años. Cada vídeo se divide en intervalos de 30 segundos y, en cada uno, se marca qué conductas aparecen (puede haber varias o ninguna).</p>
+  ${picker("obs",IDS.obs,{ED07:"ED07 · aula G2-03",ED08:"ED08 · aula G1-01",ED09:"ED09 · aula G2-05"},"Educadora")}
+  <div class="tablewrap" style="margin-top:8px"><table><tr><th>Intervalo</th><th>Lo que ocurre</th>${OBS_C.map(c=>`<th class="num res" title="${c[1]}">${c[0]}</th>`).join("")}</tr>${d.d.map((t,i)=>`<tr><td class="mono">${String(Math.floor(i/2)).padStart(2,"0")}:${i%2?"30":"00"}</td><td>${t}</td>${OBS_C.map((c,j)=>`<td class="num res"><input type="checkbox" class="cbx" data-act="obs" data-i="${i}" data-c="${j}" ${d.A[i][j]?"checked":""} aria-label="${c[1]}, intervalo ${i+1}"></td>`).join("")}</tr>`).join("")}</table></div>
+  <p class="hint res" style="margin-top:6px">${OBS_C.map(c=>`<b>${c[0]}</b> ${c[1]}`).join(" · ")}</p>
+  <div class="res"><h3>Proporción de intervalos con cada conducta · ${SEL.obs}</h3>${statsHTML(OBS_C.map((c,j)=>["OBS_"+c[0],fx(obsPct(d.A,j))]))}
+  <p class="hint" style="margin-top:8px">Un segundo observador codificó el mismo vídeo: coincide en ${agree} de ${cells} casillas (${fx(agree/cells*100,0)} %). El acuerdo corregido por azar se calcula en el Tema 2.3.</p>
+  ${allTable(`Base de datos · todas las educadoras (${IDS.obs.length})`,["EDUCADORA","AULA","N_INTERVALOS",...OBS_C.map(c=>"OBS_"+c[0]),"aObsAcue"],IDS.obs.map(id=>{const x=OBSD[id],[g,c]=obsAgree(x);return [id,x.aula,x.A.length,...OBS_C.map((cc,j)=>fx(obsPct(x.A,j))),fx(g/c,2)]}),SEL.obs)}
+  ${defsHTML("Categorías de observación",DEFS.observacion)}</div>`;
+}
+
+/* ---------- 6. NOTAS Y REGISTROS ---------- */
+const ACTAS={"2B":{nm:"2.º B",r:[["Ruiz Peña, Marta","7,5","2","E201"],["Santana Díaz, Iván","4,0","9","E202"],["Hernández Vera, Lucía","8,8","0","E203"],["Cabrera Suárez, Adrián","6,2","4","E204"],["Alonso Medina, Nayra","5,5","1","E205"]]},
+ "2C":{nm:"2.º C",r:[["Medina Ojeda, Raúl","6,8","3","E206"],["Quintana Sosa, Elena","9,1","0","E207"],["Pérez Batista, Saúl","3,5","12","E208"],["Rodríguez León, Carla","5,0","2","E209"],["García Falcón, Jonay","7,2","1","E210"]]}};
+IDS.reg=Object.keys(ACTAS);
+function renderReg(){
+  const g=ACTAS[SEL.reg];
+  const rows=IDS.reg.flatMap(k=>ACTAS[k].r.map(r=>{const n=parseFloat(r[1].replace(",","."));return [r[3],ACTAS[k].nm,n.toFixed(1),r[2],n>=5?1:0]}));
+  const curIds=g.r.map(r=>r[3]);
+  return `<p>El investigador no genera estos datos: los solicita al centro, que los recogió con otro fin. Antes de entregarlos, el centro sustituye cada nombre por el código del estudio.</p>
+  ${picker("reg",IDS.reg,{"2B":"Acta de 2.º B","2C":"Acta de 2.º C"},"Grupo")}
+  <h3>Acta de la 2.ª evaluación · Matemáticas · ${g.nm}</h3><div class="tablewrap"><table><tr><th>Alumno/a</th><th class="num">Nota</th><th class="num">Faltas</th></tr>${g.r.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td></tr>`).join("")}</table></div>
+  <div class="res"><h3>Base de datos · todo el alumnado de los dos grupos (${rows.length}), sin nombres</h3><div class="tablewrap export"><table><tr><th>ID</th><th>GRUPO</th><th>aNotaMat</th><th>aNumFalt</th><th>aAprobad</th></tr>${rows.map(r=>`<tr${curIds.includes(r[0])?' style="background:var(--accent-soft)"':""}>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</table></div>${legend(["ID","GRUPO","aNotaMat","aNumFalt","aAprobad"])}
+  <p class="hint" style="margin-top:8px">Resaltadas, las filas del acta que estás viendo. Cambios: el nombre pasa a código; la coma decimal pasa a punto; se crea aAprobad (1 = nota ≥ 5) con una fórmula, no a mano. La tabla de correspondencias nombre–código la guarda una sola persona.</p>
+  <p class="hint">¿Respuesta correcta? Depende del dato: la nota resume aciertos y errores; las faltas no se corrigen.</p></div>`;
+}
+
+/* ---------- 7. PREGUNTA ABIERTA ---------- */
+const PCATS=[null,["Miedo","MIE"],["Esfuerzo","ESF"],["Capacidad","CAP"],["Tranquilizador","TRA"],["Nada","NAD"],["Otros","OTR"]];
+const PREG={E001:["Que si me esfuerzo ahora puedo lograr muchas cosas",[["Que si me esfuerzo ahora puedo lograr muchas cosas",2]]],
+E002:["Que yo puedo hacerlo, que no me rinda",[["Que yo puedo hacerlo",3],["que no me rinda",2]]],
+E003:["Si no apruebas es porque no estudias",[["Si no apruebas es porque no estudias",1]]],
+E004:["Que estudiemos un poco cada día y hagamos esquemas",[["Que estudiemos un poco cada día y hagamos esquemas",2]]],
+E005:["Nada, reparte el examen y ya",[["Nada, reparte el examen y ya",5]]],
+E006:["Que este examen cuenta mucho para la nota final y que no nos confiemos",[["Que este examen cuenta mucho para la nota final y que no nos confiemos",1]]],
+E007:["Que estemos tranquilos, que lo vamos a hacer bien. Y que repasemos los ejercicios del tema 3",[["Que estemos tranquilos, que lo vamos a hacer bien",4],["Y que repasemos los ejercicios del tema 3",2]]],
+E008:["No sé",[["No sé",6]]],
+E009:["Que confía en nosotros",[["Que confía en nosotros",3]]],
+E010:["Que si suspendemos vamos directos a la extraordinaria",[["Que si suspendemos vamos directos a la extraordinaria",1]]],
+E011:["Que no nos agobiemos, que un examen no lo es todo, pero que estudiemos",[["Que no nos agobiemos, que un examen no lo es todo",4],["pero que estudiemos",2]]],
+E012:["Que traigamos la calculadora",[["Que traigamos la calculadora",6]]]};
+const CODED={}, RESP={}; for(const k in PREG){CODED[k]=PREG[k][1].map(x=>[...x]);RESP[k]=PREG[k][0]}
+IDS.preg=Object.keys(PREG); SEL.preg="E002";
+function renderPreg(){
+  const id=SEL.preg, segs=CODED[id], has=k=>segs.some(s=>s[1]===k)?1:0;
+  return `<p>Una sola pregunta de respuesta corta, sin opciones. Después, cada respuesta se separa en mensajes con sentido propio y cada mensaje recibe una categoría.</p>
+  <div class="essay"><b>Durante el periodo de exámenes, ¿qué te suele decir tu profesor o profesora para que te esfuerces y estudies?</b></div>
+  ${picker("preg",IDS.preg)}<p class="hint" style="margin:4px 0 0">${["E001","E002","E003"].includes(id)?"Respuesta literal de Alqassab y León (2024)":"Respuesta ficticia"}</p>
+  <div style="margin-top:8px"><label class="hint" for="pregResp">Respuesta de ${id}</label><textarea id="pregResp" rows="2" data-act="preg-resp">${esc(RESP[id])}</textarea></div>
+  <div class="res"><div class="row" style="margin-top:6px"><button class="btn" type="button" data-act="preg-split">Separar en mensajes (por comas y puntos)</button><span class="hint">Revisa el corte: una coma no siempre separa dos mensajes.</span></div>
+  <h3>Mensajes y codificación · ${id}</h3>
+  <div class="tablewrap"><table><tr><th class="num">Msj</th><th>Mensaje</th><th>Categoría</th></tr>${segs.map((s,i)=>`<tr><td class="num">${i+1}</td><td>${esc(s[0])}</td><td><select data-act="preg-cod" data-i="${i}" aria-label="Categoría del mensaje ${i+1}">${PCATS.slice(1).map((c,j)=>`<option value="${j+1}" ${s[1]===j+1?"selected":""}>${c[1]} · ${c[0]}</option>`).join("")}</select></td></tr>`).join("")}</table></div>
+  <h3>Variables de ${id} (0 = no menciona, 1 = menciona)</h3>${statsHTML([...PCATS.slice(1).map((c,j)=>["MSJ_"+c[1],has(j+1)]),["MSJ_N",segs.length]])}
+  <p class="hint" style="margin-top:8px">Dos personas codifican cada mensaje por separado; los desacuerdos se resuelven por consenso.</p>
+  ${allTable(`Base de datos · todos los participantes (${IDS.preg.length})`,["ID",...PCATS.slice(1).map(c=>"MSJ_"+c[1]),"MSJ_N"],IDS.preg.map(k=>{const sg=CODED[k];return [k,...PCATS.slice(1).map((c,j)=>sg.some(x=>x[1]===j+1)?1:0),sg.length]}),id,["Total",...PCATS.slice(1).map((c,j)=>IDS.preg.filter(k=>CODED[k].some(x=>x[1]===j+1)).length),IDS.preg.reduce((a,k)=>a+CODED[k].length,0)])}
+  ${defsHTML("Categorías de codificación",DEFS.pregunta)}</div>`;
+}
+
+/* ---------- 8. TAREA CONDUCTUAL ---------- */
+const RULES=[{t:"Sección 1 · cabeza y pies",pairs:{"la cabeza":"los pies","los pies":"la cabeza"}},{t:"Sección 2 · se añaden rodillas y hombros",pairs:{"la cabeza":"los pies","los pies":"la cabeza","las rodillas":"los hombros","los hombros":"las rodillas"}},{t:"Sección 3 · cambian las parejas",pairs:{"la cabeza":"las rodillas","las rodillas":"la cabeza","los hombros":"los pies","los pies":"los hombros"}}];
+const SEQ=[["la cabeza","los pies","los pies","la cabeza","los pies","la cabeza","la cabeza","los pies","la cabeza","los pies"],["las rodillas","la cabeza","los hombros","los pies","los hombros","las rodillas","los pies","la cabeza","las rodillas","los hombros"],["la cabeza","los hombros","las rodillas","los pies","la cabeza","los pies","los hombros","las rodillas","los pies","la cabeza"]];
+const TARD={
+ N001:{aula:"A01",s:[2,2,2,2,2,1,2,2,2,2, 2,1,2,0,2,2,1,2,2,2, 1,0,2,2,0,2,1,0,2,2],stop:null},
+ N002:{aula:"A01",s:[2,2,2,2,2,2,2,2,2,2, 2,2,2,1,2,2,2,2,2,2, 2,2,1,2,2,2,2,2,1,2],stop:null},
+ N003:{aula:"A01",s:[2,1,2,0,2,2,0,2,1,2, 1,0,0,2,1,0,2,0,1,0, 0,0,1,0,0,0,0,1,0,0],stop:null},
+ N004:{aula:"A02",s:[2,2,1,2,0,2,2,2,1,2, 0,1,0,0,1,null,null,null,null,null, null,null,null,null,null,null,null,null,null,null],stop:15},
+ N005:{aula:"A02",s:[2,2,2,2,2,2,2,2,2,2, 2,2,2,2,2,1,2,2,2,2, 1,2,2,0,2,2,2,1,2,2],stop:null},
+ N006:{aula:"A02",s:[2,2,2,1,2,2,2,2,2,2, 1,2,1,2,0,2,2,1,2,2, 0,1,0,2,0,1,2,0,1,0],stop:null}};
+IDS.tar=Object.keys(TARD);
+function tarRow(id){const d=TARD[id],sub=[0,1,2].map(s=>d.s.slice(s*10,s*10+10).reduce((a,b)=>a+(b||0),0)),n=d.s.filter(x=>x!==null).length;return [id,d.aula,sub[0],sub[1],sub[2],n,n===30?sub[0]+sub[1]+sub[2]:""]}
+function renderTar(){
+  const d=TARD[SEL.tar], r=tarRow(SEL.tar);
+  return `<p>Tarea individual para niños y niñas de 4 y 5 años, inspirada en el Head-Toes-Knees-Shoulders (McClelland et al., 2014): deben hacer lo contrario de lo que se les dice. La persona evaluadora puntúa cada ensayo en el momento.</p>
+  ${picker("tar",IDS.tar,Object.fromEntries(IDS.tar.map(k=>[k,`${k} · aula ${TARD[k].aula}`])),"Niño o niña")}
+  <div class="row" style="margin-top:6px"><button class="btn" type="button" data-act="tar-stop">Marcar abandono</button><button class="btn" type="button" data-act="tar-clear">Vaciar</button></div>
+  <p class="hint" style="margin-top:6px">2 = correcto a la primera · 1 = empieza mal y se corrige solo · 0 = incorrecto o no responde. Antes de cada sección hay ensayos de práctica que no se puntúan.</p>
+  ${RULES.map((ru,s)=>`<h3>${ru.t} <span class="chip res">${vn("S"+(s+1))}: ${r[2+s]} / 20</span></h3><div class="tablewrap"><table>${SEQ[s].map((c,k)=>{const i=s*10+k,off=d.stop!=null&&i>=d.stop;return `<tr style="${off?"opacity:.45":""}"><td class="mono">E${String(i+1).padStart(2,"0")}</td><td>«Tócate ${c}» <span class="hint">→ se toca ${ru.pairs[c]}</span></td><td><span class="lv">${[2,1,0].map(v=>`<button type="button" data-act="tar" data-i="${i}" data-v="${v}" aria-pressed="${d.s[i]===v}" ${off?"disabled":""}>${v}</button>`).join("")}</span></td></tr>`}).join("")}</table></div>`).join("")}
+  <div class="res"><h3>Resultado de ${SEL.tar}</h3>${statsHTML([["N_ENSAYOS",`${r[5]} / 30`],["S1",r[2]],["S2",r[3]],["S3",r[4]],["TAREA_AUTO",r[6]===""?"perdido":`${r[6]} / 60`]])}
+  <p class="hint" style="margin-top:8px">Si el niño o niña abandona, los ensayos que faltan quedan vacíos y aTarAuto se trata como valor perdido: no se suma lo que hizo, porque los últimos ensayos son los más difíciles.</p>
+  ${allTable(`Base de datos · todos los niños y niñas (${IDS.tar.length})`,["ID","AULA","S1","S2","S3","N_ENSAYOS","TAREA_AUTO"],IDS.tar.map(tarRow),SEL.tar)}</div>`;
+}
+
+/* ---------- 9. LOG ---------- */
+const LOGS={
+ L1027:[["10:02:14","test_inicio",""],["10:06:51","test_fin","acierto=0.60"],["10:06:52","feedback_mostrado",""],["10:06:55","feedback_cerrado",""],["10:06:58","siguiente_nivel",""]],
+ L1031:[["11:15:02","test_inicio",""],["11:19:40","test_fin","acierto=0.50"],["11:19:41","feedback_mostrado",""],["11:20:33","feedback_cerrado",""],["11:20:40","repetir_ejercicio",""],["11:23:02","test_fin","acierto=0.80"]],
+ L1044:[["09:40:10","test_inicio",""],["09:42:05","test_fin","acierto=0.90"],["09:42:06","feedback_mostrado",""],["09:42:07","feedback_cerrado",""],["09:42:09","siguiente_nivel",""]],
+ L1052:[["12:01:00","test_inicio",""],["12:08:30","test_fin","acierto=0.40"],["12:08:31","feedback_mostrado",""],["12:09:45","feedback_cerrado",""],["12:09:50","repetir_ejercicio",""],["12:14:20","test_fin","acierto=0.70"]],
+ L1063:[["08:55:12","test_inicio",""],["08:59:02","test_fin","acierto=0.70"],["08:59:03","feedback_mostrado",""],["08:59:05","feedback_cerrado",""],["08:59:07","siguiente_nivel",""]]};
+IDS.log=Object.keys(LOGS);
+const sec=t=>{const [h,m,s]=t.split(":").map(Number);return h*3600+m*60+s};
+function logRow(id){const L=LOGS[id],ti=sec(L.find(e=>e[1]==="test_inicio")[0]),f=L.find(e=>e[1]==="test_fin"),acc=parseFloat(f[2].split("=")[1]),fb=sec(L.find(e=>e[1]==="feedback_cerrado")[0])-sec(L.find(e=>e[1]==="feedback_mostrado")[0]),rep=L.some(e=>e[1]==="repetir_ejercicio")?1:0;return [id,sec(f[0])-ti,acc.toFixed(2),fb,fb>=10?1:0,rep]}
+function renderLog(){
+  const L=LOGS[SEL.log], r=logRow(SEL.log);
+  return `<p>Una app de gramática guarda automáticamente cada acción del alumnado con su hora. Nadie responde nada: el investigador define reglas para convertir los eventos en variables.</p>
+  ${picker("log",IDS.log,null,"Archivo de registro")}
+  <div class="log" style="margin-top:8px">${L.map(e=>`${e[0]}  ${e[1].padEnd(20)} ${e[2]}`).join("\n")}</div>
+  <div class="res"><h3>Reglas de conversión</h3>
+  <ul class="hint" style="margin:0;padding-left:18px"><li>aLogTTes = primer test_fin − test_inicio (segundos)</li><li>aLogFbSg = feedback_cerrado − feedback_mostrado; aLogFbLe = 1 si aLogFbSg ≥ 10 s (umbral fijado antes de mirar los datos)</li><li>aLogRepi = 1 si aparece repetir_ejercicio</li></ul>
+  <h3>Variables de ${SEL.log}</h3>${statsHTML([["T_TEST",r[1]+" s"],["ACIERTO",r[2]],["FB_SEG",r[3]+" s"],["FB_LEE",r[4]],["REPITE",r[5]]])}
+  ${allTable(`Base de datos · todos los participantes (${IDS.log.length})`,["ID","T_TEST","ACIERTO","FB_SEG","FB_LEE","REPITE"],IDS.log.map(logRow),SEL.log)}</div>`;
+}
+
+/* ---------- 10. EYE-TRACKING ---------- */
+const AOI=[{k:"PIZ",n:"Pizarra",x:40,y:30,w:260,h:110},{k:"ALU",n:"Alumnado",x:40,y:170,w:520,h:120},{k:"PUE",n:"Puerta",x:470,y:30,w:90,h:120}];
+const FIX={D03:[[120,80,310],[190,95,260],[520,90,420],[500,70,380],[300,220,250],[150,240,200],[210,90,330],[400,230,180]],
+ D05:[[150,70,280],[230,100,300],[260,230,260],[510,100,300],[180,90,350],[420,250,220],[100,210,180],[200,60,260]],
+ N11:[[520,95,620],[505,80,540],[530,110,480],[150,80,220],[480,100,450],[310,250,160],[200,70,240],[515,90,390]],
+ N14:[[500,80,500],[520,120,560],[200,90,200],[495,95,470],[350,240,150],[520,60,430],[160,100,210],[505,110,380]]};
+const EYE_LB={D03:"D03 · docente experto",D05:"D05 · docente experta",N11:"N11 · docente novel",N14:"N14 · docente novel"};
+IDS.eye=Object.keys(FIX);
+const aoiOf=([x,y])=>{const a=AOI.find(a=>x>=a.x&&x<=a.x+a.w&&y>=a.y&&y<=a.y+a.h);return a?a.k:"FUERA"};
+function eyeRow(id){const F=FIX[id],tot=F.reduce((s,f)=>s+f[2],0),dw=k=>F.filter(f=>aoiOf(f)===k).reduce((s,f)=>s+f[2],0);return [id,id[0]==="D"?"Experto":"Novel",F.length,aoiOf(F[0]),...AOI.map(a=>dw(a.k)),...AOI.map(a=>fx(dw(a.k)/tot,2))]}
+function renderEye(){
+  const F=FIX[SEL.eye], r=eyeRow(SEL.eye);
+  const svg=`<svg viewBox="0 0 600 320" role="img" aria-label="Fijaciones sobre el vídeo de aula"><rect x="0" y="0" width="600" height="320" fill="var(--paper)"/>${AOI.map(a=>`<rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-dasharray="4 3"/><text x="${a.x+8}" y="${a.y+18}" fill="var(--muted)" font-size="13" font-family="Atkinson Hyperlegible, sans-serif">${a.n}</text>`).join("")}<polyline points="${F.map(f=>f[0]+","+f[1]).join(" ")}" fill="none" stroke="var(--warn)" stroke-width="1.5" opacity=".7"/>${F.map((f,i)=>`<circle cx="${f[0]}" cy="${f[1]}" r="${6+f[2]/45}" fill="var(--warn)" fill-opacity=".35" stroke="var(--warn)"/><text x="${f[0]}" y="${f[1]+4}" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--ink)">${i+1}</text>`).join("")}</svg>`;
+  return `<p>Docentes con y sin experiencia ven el mismo vídeo de aula, con una interrupción en la puerta, mientras un dispositivo registra dónde miran. Se definen áreas de interés (AOI) y cada fijación se asigna al área en la que cae.</p>
+  ${picker("eye",IDS.eye,EYE_LB)}
+  <div class="figure" style="margin-top:8px">${svg}</div>
+  <p class="hint" style="margin-top:6px">El tamaño de cada círculo indica la duración de la fijación; el número, el orden.</p>
+  <div class="res"><h3>Métricas por área · ${SEL.eye}</h3>${statsHTML([["N_FIJ",r[2]],["PRIMERA_AOI",r[3]],...AOI.map((a,j)=>["PCT_"+a.k,fx(r[7+j]*100,0)+" %"])])}
+  ${allTable(`Base de datos · todos los participantes (${IDS.eye.length})`,["ID","GRUPO","N_FIJ","PRIMERA_AOI",...AOI.map(a=>"DWELL_"+a.k+"_MS"),...AOI.map(a=>"PCT_"+a.k)],IDS.eye.map(eyeRow),SEL.eye)}</div>`;
+}
+
+/* ---------- 11. FOROS ---------- */
+const POSTS=[["U07","Alguien sabe si para la tarea 3 hay que citar en APA 7?",1],["U12","Sí, APA 7. Está en la guía, página 4.",2],["U03","Gracias U12!! me has salvado 😅",3],["U07","Perfecto, gracias.",3],["U19","¿Alguien vio el partido ayer?",4],["U12","Ojo que la entrega es el viernes a las 23:59, no el domingo.",2],["U03","Yo no entiendo cómo calcular la media ponderada del ejercicio 2, ¿me echáis una mano?",1],["U22","Mira el vídeo de la unidad 2, minuto 14, lo explica genial. Ánimo, tú puedes.",2],["U19","Yo tampoco lo entiendo, ¿se puede preguntar en tutoría?",1],["U07","Sí, los jueves a las 16:00 en el aula 2.3.",2]];
+const FCAT=[null,["PRE","Pregunta"],["RES","Respuesta o ayuda"],["SOC","Apoyo social"],["OFF","Fuera de tema"]];
+let posts=POSTS.map(p=>p[2]);
+IDS.foro=[...new Set(POSTS.map(p=>p[0]))].sort();
+function renderForo(){
+  const cnt=(u,c)=>POSTS.filter((p,i)=>p[0]===u&&posts[i]===c).length;
+  return `<p>Mensajes de un foro de una asignatura en el campus virtual. Ya existen: el investigador los descarga con permiso y los codifica. Cada mensaje es una unidad; los datos se resumen por usuario.</p>
+  ${picker("foro",IDS.foro,null,"Usuario")}
+  <p class="hint" style="margin:4px 0 0">Se resaltan los mensajes de ${SEL.foro} dentro del hilo.</p>
+  ${POSTS.map((p,i)=>`<div class="post" style="${p[0]===SEL.foro?"border-color:var(--accent);background:var(--accent-soft)":"opacity:.75"}"><div class="row" style="justify-content:space-between"><span class="who">${p[0]} · mensaje ${i+1}</span><select class="res" data-act="foro" data-i="${i}" aria-label="Código del mensaje ${i+1}">${FCAT.slice(1).map((c,j)=>`<option value="${j+1}" ${posts[i]===j+1?"selected":""}>${c[0]} · ${c[1]}</option>`).join("")}</select></div><div style="margin-top:4px">${esc(p[1])}</div></div>`).join("")}
+  <div class="res">${allTable(`Base de datos · todos los usuarios (${IDS.foro.length})`,["USUARIO","N_MSJ",...FCAT.slice(1).map(c=>"N_"+c[0])],IDS.foro.map(u=>[u,POSTS.filter(p=>p[0]===u).length,...[1,2,3,4].map(c=>cnt(u,c))]),SEL.foro,["Total",POSTS.length,...[1,2,3,4].map(c=>posts.filter(x=>x===c).length)])}
+  <p class="hint" style="margin-top:8px">Ética: aunque el foro sea visible para la clase, su uso en investigación necesita información y consentimiento, y los nombres se sustituyen por códigos.</p>${defsHTML("Categorías de codificación",DEFS.foros)}</div>`;
+}
+
+/* ---------- 12. PSICOFISIOLOGÍA ---------- */
+function hrSeries(react,b,ph){const s=[];let v=b;for(let t=0;t<90;t++){const target=t<30?b:(t<60?b+react:b+react*0.25);v+=(target-v)*0.18+Math.sin(t*1.7+ph)*0.9+Math.cos(t*0.6+ph)*0.6;s.push(Math.round(v*10)/10);}return s}
+const HR={P03:hrSeries(9,72,1.1),P05:hrSeries(16,78,0),P09:hrSeries(22,84,2.3),P12:hrSeries(5,76,0.7)};
+IDS.hr=Object.keys(HR);
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function hrRow(id){const s=HR[id],b=mean(s.slice(0,30)),t=mean(s.slice(30,60));return [id,fx(b,1),fx(t,1),fx(t-b,1),fx(Math.max(...s.slice(30,60)),1),fx(mean(s.slice(60)),1)]}
+function renderHR(){
+  const s=HR[SEL.hr], r=hrRow(SEL.hr);
+  const W=600,H=220,x=t=>40+t*(W-60)/89, y=v=>H-30-(v-62)*(H-50)/50;
+  const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Frecuencia cardiaca durante 90 segundos"><rect width="${W}" height="${H}" fill="var(--paper)"/><rect x="${x(30)}" y="10" width="${x(60)-x(30)}" height="${H-40}" fill="var(--warn-soft)"/>${[70,80,90,100,110].map(v=>`<line x1="40" x2="${W-20}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="34" y="${y(v)+4}" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--muted)">${v}</text>`).join("")}<text x="${x(15)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Atkinson Hyperlegible, sans-serif">Línea base</text><text x="${x(45)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--warn)" font-family="Atkinson Hyperlegible, sans-serif">Tarea: hablar en público</text><text x="${x(75)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Atkinson Hyperlegible, sans-serif">Recuperación</text><polyline points="${s.map((v,t)=>x(t)+","+y(v)).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="44" y="22" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">lpm</text></svg>`;
+  return `<p>Un pulsómetro registra la frecuencia cardiaca (latidos por minuto) de cada estudiante: 30 s en reposo, 30 s mientras empieza una exposición oral y 30 s de recuperación. No indica si la activación es agradable o desagradable, así que se combina con otros métodos.</p>
+  ${picker("hr",IDS.hr)}
+  <div class="figure" style="margin-top:8px">${svg}</div>
+  <div class="res"><h3>Variables de ${SEL.hr}</h3>${statsHTML([["FC_BASE",r[1]],["FC_TAREA",r[2]],["FC_REACT",r[3]],["FC_PICO",r[4]],["FC_RECUP",r[5]]])}
+  <p class="hint" style="margin-top:8px">aFcReact = media en la tarea − media en la línea base. Se usa la diferencia porque la frecuencia en reposo varía mucho de una persona a otra (compara P03 y P09).</p>
+  ${allTable(`Base de datos · todos los participantes (${IDS.hr.length})`,["ID","FC_BASE","FC_TAREA","FC_REACT","FC_PICO","FC_RECUP"],IDS.hr.map(hrRow),SEL.hr)}</div>`;
+}
+
+const R={cuestionario:renderEsc,entrevista:renderEnt,pregunta:renderPreg,tarea:renderTar,test:renderTest,producciones:renderProd,observacion:renderObs,registros:renderReg,log:renderLog,eyetracking:renderEye,foros:renderForo,psicofisiologia:renderHR};
+let cur="test", resView=false;
+function show(id,push){
+  const m=M.find(x=>x.id===id)||M[1]; cur=m.id;
+  document.querySelectorAll("#index button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.id===m.id)));
+  $("#panel").className="card"+(resView?"":" part");
+  $("#panel").innerHTML=`<h2>${m.nm} <span class="mono" style="color:var(--muted);font-size:14px">${m.pc} %</span></h2><div class="chips">${m.chips.map(c=>`<span class="chip ${c[1]||""}">${c[0]}</span>`).join("")}</div><div class="viewbar"><span class="who">${resView?"Vista del equipo investigador":"Vista de quien participa o registra"}</span><button class="btn primary" type="button" data-act="view" aria-pressed="${resView}">${resView?"Ocultar codificación y variables":"Ver codificación, variables y base de datos"}</button></div>${R[m.id]()}`;
+  if(push){try{history.replaceState(null,"","#"+m.id)}catch(e){}}
+}
+function rerender(){show(cur,false)}
+$("#index").addEventListener("click",e=>{const b=e.target.closest("button[data-id]"); if(b){show(b.dataset.id,true); $("#panel").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}});
+$("#panel").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return; const a=b.dataset.act;
+  if(a==="view"){resView=!resView;rerender()}
+  if(a==="pick-step"){const k=b.dataset.k,ids=IDS[k];let i=ids.indexOf(SEL[k])+(+b.dataset.d);SEL[k]=ids[(i+ids.length)%ids.length];rerender()}
+  if(a==="prod"){const d=PRODD[SEL.prod];(b.dataset.who==="A"?d.A:d.B)[+b.dataset.i]=+b.dataset.v;rerender()}
+  if(a==="ent-add"){const t=$("#entTexto").value.trim(); if(!t){$("#entTexto").focus();return} ENTD[SEL.ent].push([t,+$("#entCod").value]);rerender()}
+  if(a==="ent-del"){ENTD[SEL.ent].splice(+b.dataset.i,1);rerender()}
+  if(a==="preg-split"){const t=$("#pregResp").value.trim(); RESP[SEL.preg]=t; CODED[SEL.preg]=t.split(/[,.;]+/).map(x=>x.trim()).filter(Boolean).map(x=>[x,2]);rerender()}
+  if(a==="tar"){const d=TARD[SEL.tar],i=+b.dataset.i,v=+b.dataset.v; d.s[i]=d.s[i]===v?null:v;rerender()}
+  if(a==="tar-stop"){const d=TARD[SEL.tar],f=d.s.findIndex(x=>x===null); d.stop=f<0?null:f; if(d.stop!=null) for(let i=d.stop;i<30;i++) d.s[i]=null; rerender()}
+  if(a==="tar-clear"){const d=TARD[SEL.tar]; d.s=Array(30).fill(null); d.stop=null; rerender()}
+});
+$("#panel").addEventListener("change",e=>{
+  const t=e.target, a=t.dataset.act;
+  if(a==="pick"){SEL[t.dataset.k]=t.value;rerender();return}
+  if(t.dataset.q!=null){TESTD[SEL.test][+t.dataset.q]=+t.value;rerender();return}
+  if(t.dataset.esc!=null){ESCD[SEL.esc][+t.dataset.esc]=+t.value;rerender();return}
+  if(a==="preg-cod"){CODED[SEL.preg][+t.dataset.i][1]=+t.value;rerender()}
+  if(a==="preg-resp"){RESP[SEL.preg]=t.value}
+  if(a==="prod-cons"){PRODD[SEL.prod].C[+t.dataset.i]=t.value===""?null:+t.value;rerender()}
+  if(a==="ent-cod"){ENTD[SEL.ent][+t.dataset.i][1]=+t.value;rerender()}
+  if(a==="obs"){OBSD[SEL.obs].A[+t.dataset.i][+t.dataset.c]=t.checked?1:0;rerender()}
+  if(a==="foro"){posts[+t.dataset.i]=+t.value;rerender()}
+});
+const h=(location.hash||"").slice(1); show(M.some(m=>m.id===h)?h:"test",false);
+
+</script>
+
+</body></html>

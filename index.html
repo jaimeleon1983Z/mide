@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área MIDE · ULPGC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro y colegial, para el profesorado de la facultad que quiere saber qué se hace en el aula de al lado
+   IDEA: el póster de la entrada convertido en web: arte óptico de Vasarely y unidades cuadrado-círculo
+   PICTURE: la cuadrícula abombada de la cabecera; cada asignatura, contenido y trabajo con su unidad de color
+   COLOUR and TYPE: negro, hueso y la gama cobalto-violeta-magenta-naranja-amarillo; Atkinson Hyperlegible
+   LAYOUT: cabecera negra con navegación, franja óptica, secciones del póster, materiales por asignatura con pestañas, pie negro */
+:root{color-scheme:light dark;--bg:light-dark(#F7F5F0,#111111);--ink:light-dark(#111111,#F2EFE8);--soft:light-dark(#3A3A3A,#C9C5BC);--card:light-dark(#FFFFFF,#1C1C1C);--line:light-dark(#E2DED5,#2E2E2E);--tint:light-dark(#F1EEE7,#242424);
+--cob:#1D3FBB;--vio:#5A2D91;--mag:#D3236F;--ora:#F08A24;--yel:#F4C21B;--link:light-dark(#1D3FBB,#9DB0F5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:16px}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0;font-weight:700}
+a{color:var(--link);text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+header{background:#111;color:#F7F5F0;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,30vw,400px)}
+header .txt{padding:clamp(28px,4vw,60px) clamp(16px,3vw,40px) clamp(24px,3vw,40px) max(5vw,16px);display:flex;flex-direction:column;gap:16px}
+header .art{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
+.k{margin:0;font-weight:700;color:var(--yel);font-size:15px}
+header h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05}
+header .lead{margin:0;font-size:18px;max-width:640px;color:#D9D6CF}
+header .quote{margin:0;font-size:clamp(19px,2vw,22px);font-weight:700;color:var(--yel);max-width:640px;line-height:1.3}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:6px}
+nav a{color:#F7F5F0;text-decoration:none;font-weight:700;font-size:15px;padding:10px 0;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--yel)}
+.strip{display:block;width:100%;height:clamp(20px,2.9vw,34px);object-fit:cover;object-position:left}
+section{margin-bottom:clamp(40px,5vw,64px)}
+.h2{display:flex;align-items:center;gap:14px;font-size:clamp(26px,3vw,32px);margin-bottom:8px}
+.intro{color:var(--soft);max-width:72ch;margin:0 0 22px}
+.u{flex:none;display:grid;place-items:center;background:var(--sq);width:var(--s,28px);height:var(--s,28px)}
+.u i{display:grid;place-items:center;border-radius:50%;background:var(--ci);width:58%;height:58%;font:700 15px/1 'Atkinson Hyperlegible',sans-serif;font-style:normal;color:var(--tx,#111)}
+.u.n i{width:72%;height:72%}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px}
+.subj h3{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.subj p{margin:2px 0;color:var(--soft);font-size:15px}
+.item{display:flex;gap:14px;align-items:flex-start}
+.item h3{font-size:19px;margin:2px 0 4px}
+.item p{margin:0;color:var(--soft);font-size:15px}
+.ev{background:var(--card);border-top:6px solid var(--sq);padding:20px;display:flex;flex-direction:column;gap:10px}
+.ev h3{font-size:20px}.ev p{margin:0;color:var(--soft);font-size:15px}
+.more{margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#111;color:#F7F5F0;text-decoration:none;font-weight:700;padding:12px 18px;min-height:44px}
+:root[data-theme=dark] .btn,.btn{outline-offset:3px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--yel);color:#111}}
+:root[data-theme=dark] .btn{background:var(--yel);color:#111}
+.btn:hover,.btn:focus-visible{text-decoration:underline}
+.tas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.ta{background:var(--card);padding:18px;display:flex;flex-direction:column;gap:10px;border-top:6px solid var(--sq)}
+.ta h3{font-size:19px}
+.ta p{margin:0;font-size:15px;color:var(--soft)}
+.ta ul{list-style:none;margin:auto 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:15px}
+.ta li a{display:inline-block;padding:5px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{font:700 15px/1.2 'Atkinson Hyperlegible',sans-serif;min-height:44px;padding:10px 16px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;gap:10px;align-items:center}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.panel[hidden]{display:none}
+.panel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.box{background:var(--card);padding:20px;border-top:6px solid var(--sq)}
+.box h3{font-size:18px;margin-bottom:4px}
+.box p.d{margin:0 0 8px;color:var(--soft);font-size:14px}
+.box ol,.box ul{margin:0;padding-left:20px}
+.box li{padding:3px 0}
+.box .t{color:var(--soft);font-size:13px;margin-left:4px}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vid{background:var(--card);padding:18px;display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink)}
+.vid b{font-size:18px;display:block}.vid span{color:var(--link);font-size:14px;font-weight:700}
+.vid:hover b,.vid:focus-visible b{text-decoration:underline}
+.play{width:52px;height:52px;flex:none;background:var(--sq);display:grid;place-items:center}
+.play svg{width:24px;height:24px}
+.note{color:var(--soft);font-size:14px;margin:14px 0 0}
+footer{background:#111;color:#D9D6CF;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
+footer strong{color:var(--yel);font-size:20px}
+@media(max-width:1000px){.tas{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){header{grid-template-columns:1fr}header .art{min-height:0;height:170px;order:-1}.grid3,.vids,.panel{grid-template-columns:1fr}}
+@media(max-width:480px){.tas{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+<div class="txt">
+<p class="k">Área de Métodos de Investigación y Diagnóstico en Educación · ULPGC</p>
+<h1>¿Qué hacemos en las asignaturas de Métodos de Investigación?</h1>
+<p class="lead">Pocas veces sabemos qué se hace en el aula de al lado. En nuestras asignaturas, el alumnado aprende a tomar sus decisiones profesionales basándose en la evidencia, como se espera de cualquier profesional. Aquí lo contamos y compartimos los materiales.</p>
+<p class="quote">No dejarías que te operara un médico que no se basa en la evidencia. ¿Por qué dejar que eduque alguien que no lo hace?</p>
+<nav aria-label="Secciones">
+<a href="#asignaturas">Asignaturas</a><a href="#contenidos">Contenidos</a><a href="#evaluacion">Cómo evaluamos</a><a href="#trabajos">Trabajos aplicados</a><a href="#materiales">Materiales</a><a href="#enlaces">Enlaces</a>
+</nav>
+</div>
+<img class="art" src="art/vasarely-header.svg" alt="" aria-hidden="true">
+</header>
+<img class="strip" src="art/vasarely-strip.svg" alt="" aria-hidden="true">
+
+<main class="band">
+<section class="wrap" id="asignaturas">
+<h2 class="h2"><span class="u" style="--sq:var(--cob);--ci:var(--yel)"><i></i></span>Asignaturas del área</h2>
+<p class="intro">Impartimos asignaturas de metodología, evaluación e innovación en tres grados y dos másteres de la Facultad de Ciencias de la Educación.</p>
+<div class="grid3" id="subj"></div>
+</section>
+
+<section class="wrap" id="contenidos">
+<h2 class="h2"><span class="u" style="--sq:var(--vio);--ci:var(--ora)"><i></i></span>Contenidos habituales</h2>
+<p class="intro">Con matices en cada asignatura, el recorrido va de por qué fiarse de la evidencia a cómo llevarla a un centro.</p>
+<div class="grid3" id="cont"></div>
+</section>
+
+<section class="wrap" id="evaluacion">
+<h2 class="h2"><span class="u" style="--sq:var(--yel);--ci:var(--cob)"><i></i></span>Cómo evaluamos: tres elementos</h2>
+<p class="intro">La evaluación continua suele combinar tres elementos. El peso de cada uno lo fija la guía docente de cada asignatura.</p>
+<div class="grid3">
+<article class="ev" style="--sq:var(--cob)"><h3>Exposiciones de repaso</h3><p>Antes de cada clase de contenidos el alumnado recibe unas preguntas, para saber en qué fijarse. Cada grupo prepara una exposición de 5 a 10 minutos que las responde y, en la sesión siguiente, se sortea qué grupo y qué estudiante la presenta. Siempre con una rúbrica conocida de antemano.</p></article>
+<article class="ev" style="--sq:var(--mag)"><h3>Trabajos aplicados</h3><p>En clase y en grupo, resuelven casos de su futura profesión. Algunos terminan en un vídeo hecho en una sola sesión: conocen las instrucciones, pero el artículo o el caso lo reciben al empezar. El profesorado los evalúa con una rúbrica en Microsoft Forms.</p></article>
+<article class="ev" style="--sq:var(--vio)"><h3>Trabajo académico tipo TFG</h3><p>Una revisión sistemática, una propuesta de intervención o una investigación, en entregas parciales vinculadas a las actividades de clase. Así llegan al TFG sabiendo cómo hacerlo.</p></article>
+</div>
+<p class="more"><a class="btn" href="https://mideulpgc.es/MIDEmetodologia">Ver la metodología completa: fases, uso de la IA y rúbricas →</a></p>
+</section>
+
+<section class="wrap" id="trabajos">
+<h2 class="h2"><span class="u" style="--sq:var(--mag);--ci:var(--cob)"><i></i></span>Ejemplos de trabajos aplicados</h2>
+<p class="intro">Los cinco trabajos aplicados de Estrategias para el desarrollo científico de la educación social (43811), con sus instrucciones, rúbricas y ejemplos del alumnado.</p>
+<div class="tas" id="tas"></div>
+</section>
+
+<section class="wrap" id="materiales">
+<h2 class="h2"><span class="u" style="--sq:var(--ora);--ci:var(--vio)"><i></i></span>Materiales</h2>
+<p class="intro">Diapositivas, instrucciones de los trabajos y entregas del trabajo tipo TFG, tal como los usamos en clase. Pueden reutilizarlos o adaptarlos; si lo hacen, nos encantará saberlo.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="panels"></div>
+<p class="note">Los archivos se abren sin necesidad de cuenta. ¿Buscan algo que no está aquí? <a href="https://ulpgc-my.sharepoint.com/:f:/g/personal/jaime_leon_ulpgc_es/IgAkou6fzb81TIZE9VTLBP_WATLAAA0T2gErmrd_xUdH870">Abrir la carpeta con todos los materiales</a>.</p>
+</section>
+
+<section class="wrap" id="videos" hidden>
+<h2 class="h2"><span class="u" style="--sq:var(--yel);--ci:var(--mag)"><i></i></span>Vídeos del alumnado</h2>
+<p class="intro">Tres ejemplos de lo que produce el alumnado en una sola sesión de clase.</p>
+<div class="vids" id="vids"></div>
+</section>
+
+<section class="wrap" id="enlaces">
+<h2 class="h2"><span class="u" style="--sq:var(--cob);--ci:var(--mag)"><i></i></span>Enlaces</h2>
+<p class="intro">Blogs, divulgadores y bases de datos para seguir aprendiendo sobre educación basada en la evidencia, y publicaciones relacionadas con lo que hacemos.</p>
+<div class="vids">
+<a class="vid" href="https://www.javiertouron.es/" target="_blank" rel="noopener"><span class="play" style="--sq:var(--vio)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><div><b>Blog de Javier Tourón</b><span>Qué funciona en educación →</span></div></a>
+<a class="vid" href="https://investigaciondocente.com/" target="_blank" rel="noopener"><span class="play" style="--sq:var(--ora)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><div><b>Investigación Docente</b><span>Blog de Juan Fernández →</span></div></a>
+<a class="vid" href="https://x.com/sanz_ismael" target="_blank" rel="noopener"><span class="play" style="--sq:var(--mag)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><div><b>Ismael Sanz</b><span>Divulga estudios de educación en X →</span></div></a>
+<a class="vid" href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit" target="_blank" rel="noopener"><span class="play" style="--sq:var(--cob)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><div><b>Teaching and Learning Toolkit (EEF)</b><span>Impacto y coste de 30 enfoques →</span></div></a>
+<a class="vid" href="https://www.learningscientists.org/" target="_blank" rel="noopener"><span class="play" style="--sq:var(--vio)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></span><div><b>The Learning Scientists</b><span>Estrategias de estudio, con materiales en español →</span></div></a>
+<a class="vid" href="https://ies.ed.gov/ncee/wwc/" target="_blank" rel="noopener"><span class="play" style="--sq:var(--ora)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><div><b>What Works Clearinghouse</b><span>Revisiones de programas educativos (EE. UU.) →</span></div></a>
+<a class="vid" href="https://www.universidadsi.es/mucha-investigacion-poca-evidencia/" target="_blank" rel="noopener"><span class="play" style="--sq:var(--mag)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><div><b>«Mucha investigación, poca evidencia»</b><span>Javier Vidal en el blog Universidad, sí →</span></div></a>
+<a class="vid" href="https://revistas.uned.es/index.php/educacionXX1/article/download/43680/31699/131837" target="_blank" rel="noopener"><span class="play" style="--sq:var(--cob)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><div><b>Divulgar la investigación educativa</b><span>Artículo de Diego Ardura en Educación XX1 (PDF) →</span></div></a>
+<a class="vid" href="https://www.eldiario.es/128_b630f3" target="_blank" rel="noopener"><span class="play" style="--sq:var(--vio)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg></span><div><b>El docente que acerca la investigación al aula</b><span>Reportaje sobre Juan Fernández en eldiario.es →</span></div></a>
+<a class="vid" href="https://www.instagram.com/p/Dge_nApsScR/" target="_blank" rel="noopener"><span class="play" style="--sq:var(--mag)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></span><div><b>Colegio Heidelberg</b><span>Ver la publicación en Instagram →</span></div></a>
+</div>
+</section>
+</main>
+
+<img class="strip" src="art/vasarely-strip.svg" alt="" aria-hidden="true" style="transform:scaleX(-1)">
+<footer class="band">
+<div class="wrap"><span>Área de Métodos de Investigación y Diagnóstico en Educación · ULPGC</span><span>¿Quieren saber más o probar algo parecido en su asignatura? Escríbannos a <strong>mide@ulpgc.es</strong></span></div>
+</footer>
+
+<script>
+{
+const SP='https://ulpgc.sharepoint.com/:';
+const C={cob:'var(--cob)',vio:'var(--vio)',mag:'var(--mag)',ora:'var(--ora)',yel:'var(--yel)',ink:'#111'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const unit=(sq,ci,txt='',s=44,tx='#111')=>`<span class="u${txt?' n':''}" aria-hidden="true" style="--sq:${C[sq]};--ci:${C[ci]||ci};--s:${s}px;--tx:${tx}"><i>${esc(txt)}</i></span>`;
+const link=([l,u,t])=>`<a href="${esc(u.startsWith('http')?u:SP+u)}">${esc(l)}</a>${t?`<span class="t">${esc(t)}</span>`:''}`;
+
+const SUBJ=[
+['Grado en Educación Infantil','#1D3FBB',['40250 · Observación sistemática y análisis de contexto','40277 · Introducción a la metodología de la investigación']],
+['Grado en Educación Primaria','#A3520D',['46315 · Introducción a la metodología de la investigación']],
+['Grado en Educación Social','#B01C5C',['43804 · Documentación, comunicación y tratamiento de la información','43811 · Estrategias para el desarrollo científico de la educación social']],
+['Máster Profesorado · Sociocomunitario','#5A2D91',['51075 · Innovación docente e iniciación a la investigación educativa']],
+['Máster Profesorado · Orientación','#5A2D91',['51094 · La investigación e innovación educativa y la gestión del cambio']],
+['Máster en Intervención y Mediación Familiar','#5A2D91',['51117 · Planificación y evaluación']]];
+document.getElementById('subj').innerHTML=SUBJ.map(([g,c,a])=>`<div class="subj" style="--c:light-dark(${c},#F2EFE8)"><h3>${esc(g)}</h3>${a.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`).join('');
+
+const CONT=[['cob','yel','Introducción','Pensamiento científico: la evidencia frente a la intuición, la autoridad o la tradición.'],['vio','ora','Documentación','Buscar y leer investigación con Consensus, Web of Science y ayuda de la IA.'],['mag','cob','Evaluación','Medir bien: variables, instrumentos, entrevistas, codificación y fiabilidad.'],['ora','vio','Tipos de investigación','Descriptivos, correlacionales, de intervención, revisiones y metanálisis.'],['yel','mag','Análisis de datos','Del dato a la decisión: descriptivos, correlaciones y JASP.'],['ink','#F7F5F0','Innovación y gestión del cambio','Llevar la evidencia a un centro: adaptarla, transferirla y sumar al equipo.']];
+document.getElementById('cont').innerHTML=CONT.map(([a,b,t,d])=>`<div class="item">${unit(a,b)}<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></div>`).join('');
+
+const TA=[
+['cob','yel','#111','Entrevista','Eligen un colectivo y una pregunta, la fundamentan en dos teorías, entrevistan a una persona y codifican lo que cuenta con un sistema de categorías.',[['Instrucciones','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQBpL4LtztT0TK7WBZNegFRqAbPv58maXHBwrJWKoKji9S0'],['Rúbrica','https://forms.cloud.microsoft/e/P1XamSsvKz']]],
+['vio','ora','#111','¿Qué dice la ciencia?','Toman una afirmación de TikTok o Instagram, la reformulan como una pregunta que se pueda investigar y la contrastan con un estudio científico.',[['Instrucciones','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQD4CSMt4n6WTbaqwi9B0JuYAQ-3mv1H6_XVeqs15SnEZMc'],['Rúbrica de la descripción','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQA8or_nTuL-Sb_mAYk7kclGAfDkGZ_kJzpsi38d7z_rIso'],['Rúbrica de la exposición','https://forms.cloud.microsoft/pages/responsepage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUOU1TVDdUVU9RNFlSMk5GMjlWUTE2VEdZWiQlQCN0PWcu&route=shorturl']]],
+['mag','cob','#fff','Divulgadores científicos','Explican en un vídeo, a un público no especializado, lo que dice la investigación sobre un problema frecuente en su profesión.',[['Rúbrica','https://forms.cloud.microsoft/e/6N0WaahrDZ']]],
+['ora','vio','#fff','Investigadores por un día','En una sesión recorren los pasos de un investigador: objetivo, instrumento de evaluación, base de datos y análisis en JASP.',[['Instrucciones y datos','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQCb8mVHa0dGQJOo1BlKdjD0Ac99CWan_G9Alqc4KmdZqgc'],['Rúbrica','https://mideulpgc.es/43811TA4']]],
+['yel','mag','#fff','De la evidencia a la acción','Ante un caso realista, buscan una intervención que haya funcionado, la adaptan al servicio y planifican cómo demostrar su eficacia.',[['Caso de ejemplo','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQAzbjZTK6k6QbJlPck0hAzrAeUya3Wnde-xrk_-e7cNARg'],['Rúbrica','https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUOEpJQTZDQ09UTDBIQzJOTlNTWjZCTjUzNyQlQCN0PWcu']]]];
+document.getElementById('tas').innerHTML=TA.map(([a,b,tx,t,d,ls],i)=>`<article class="ta" style="--sq:var(--${a})">${unit(a,b,String(i+1),44,tx)}<h3>${esc(t)}</h3><p>${esc(d)}</p><ul>${ls.map(l=>`<li>${link(l)}</li>`).join('')}</ul></article>`).join('');
+
+const MAT=[
+{id:'infantil',t:'Educación Infantil · 40277',sq:'cob',ci:'yel',boxes:[
+['cob','Diapositivas','Una presentación por tema.',[['1 · Introducción','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQCCJ-sGvevFQK1__X6A6OmXAV7ndGT03P82mz8Ep3qihyY'],['2 · Documentación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQCi7valAYGCSYGZ_3S4KRcnASwBG_SijPhslygYDFV6Oak'],['3 · Evaluación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQDNSbIDBQVLQYLW1tSiy49zAVUd05jrxGBraHdKpEgqFi8'],['3 · Evaluación: ejemplos de Infantil','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQDkerpipTVtTr7MianGVswiAS5TkfmoYN0j2IACKK0spqk'],['4 · Tipos de investigación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQCjTJv958z0Q4vNkr_UxID5AbK4CVVpjqEi_CzyYBpaaVU'],['5 · Gestión del cambio','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQBxArvQXDfFQIbwcGGC3UInAR6CgznILjmS7JAS-S6tfoM'],['7 · Introducción al TFG','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQAJXGWECz06T7ZTxpdV_KrDARVRDqLinQLePKOCQvpFaF4']]],
+['mag','Trabajos aplicados','Instrucciones para el alumnado.',[['Presentar un artículo que evalúe una intervención','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQClI2XYc6fYT7j6U40FnibFAevZR1QU1WRbA2i_82gf2YI']]],
+['vio','Exposiciones de repaso','Formularios con los que se evalúa cada repaso.',[['Formularios de evaluación de las exposiciones','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQDnG0yMPGcnTLqoXMCyqTFbAaQhpGI0xvma9y9iK044pq8']]],
+['ora','Vídeos','Grabaciones de las explicaciones.',[['0 · Presentación de la asignatura','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQBWPYKf3rGYSYYUX64BTOKkATS--8anem-vUW6lly6xBeQ'],['1 · Introducción','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQBbMKG84beURYVf_gj36yX9AbwdacoV7O5mVgZZhglpVaQ'],['2A · Fuentes de información','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQBdGFQIqeI9Tq-y1Heb5vCHAUsVYeUThg7nkY34364QsgE'],['2B · Citas y Web of Science','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQC3Qn4pybeRSaw-rcn4twuoAQVdh355_ol3mfl55mRJ8BQ'],['2C · Web of Science: intervenciones y buscadores','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQCuNBgwWUOoRp7o4aajxszqAftZjTQW32gxutbq7CN1u-U'],['Mendeley','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQCSsoNUNMnUTKJ0VmliDBXPAWFRjOiDSKD83YVlCzjm8M4'],['ASReview','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQCrOoY93NKjQoYYm2c9xV1fASaZhKUlzxsCo6M0Mrxrzaw'],['3 · Evaluación','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQAKtTp76zrwRpRSn5Fu1XJFAWnBs3eXwhLb1R6pEBKrG2s']]]]},
+{id:'primaria',t:'Educación Primaria · 46315',sq:'yel',ci:'mag',boxes:[
+['cob','Diapositivas','Una presentación por tema.',[['0 · Presentación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQDi7NrzHsS8SK4IvCcS7qaMAbTx8YVXdnoD1kX6F80AqhM'],['1 · Introducción','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQDHvW74-FljRKHNBxf4HZjpAZ3O9jLQkvAPYSnFGNnyAgs'],['2 · Documentación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQAzj-qAvxz1T7xN0vnoX3IWAUOc6HPvySu0pwDaZ7qpH2k'],['3 · Evaluación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQBWJOpIJdJeQYJvu8zYPJ2oAbaTYQGhhXBz4XiVzjC52oM'],['4 · Métodos de investigación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQDJbG72vgCFSqXDZiUuFqL8AUUK930hfBw6FmXf2szWY08'],['5 · Análisis de datos','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQA_8BVyiazUT7Uogi0TG_75AWSdcLRQUUMP_5GIqYjGPyc'],['6 · Gestión del cambio','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQCkRC617hrfQJ9q0OyWbpfHAdOfmVhjO191qX5Ijp2WPuo'],['7 · Introducción al TFG','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQDcb-dvSR_URbhVEDbqms92AXCXor6PXe-dZFiT7_rObok']]],
+['mag','Trabajos aplicados','Instrucciones y materiales de apoyo.',[['TA1 · Presentar un artículo que evalúe una intervención','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQBJeHyvwoIMSJm_Vzehuo_RAbPEwlsLeM0Rb9y376bMrz8'],['TA2 · Divulgadores científicos por un día','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQClgI-fQlaRRaXQzQ6Ox6G_AbALkOj2RDiqNolVGNlo9wg'],['TA2 · Artículos para presentar','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQAaJ9uM8ao-QplUjSUa-XmFAQm54t2cah7t-QbIR97XIU0'],['TA3 · De la teoría a la práctica: intervención basada en evidencia','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQBhuxNfB6MhSK0KxI_zcBFsAUB3Al4YnWi50C1shOp9bfs']]],
+['vio','Exposiciones de repaso','Cómo se evalúan y el formulario de cada repaso.',[['Cómo se evalúan las exposiciones orales','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQD6bd6mNxYmQbeh_2N3ZRkSAZx5J2V72-hDYDB8C0GYsYw'],['0. Proyecto docente y presentación','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUNlRDSFhPT0dJUlpWR0pYN1BSSjFPUjBITyQlQCNjPTEu'],['1. Introducción y fuentes de información','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUMzlFWUFUOVZXSDI5UDRXTk9QRE9FNDZGNiQlQCNjPTEu'],['2. Documentación: contenedores, citas y búsqueda','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUNUFLQ0JGRU9ZQUg1VFhQVkFGQU5FRTQ1UiQlQCNjPTEu'],['3. Documentación: introducción y Consensus','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUNU45OUJWSE05SExHUDFYMTA5NUZNVERBWSQlQCNjPTEu'],['3. Juego de buscadores (Consensus, WoS, Dialnet, ResearchRabbit)','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUNE9UVzZJNUxCQkhaS0FDQktGM0haM1A0RCQlQCNjPTEu'],['4. Documentación: WoS','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUQ0FKMzMyNzBaMzlYMFVRWUFKNE9DNjg4VSQlQCNjPTEu'],['5. Documentación: Mendeley','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUQkJGSEJVTTU2UVVPTUVaNkRWSzNZOEpPTiQlQCNjPTEu'],['6. Documentación: otros buscadores y estadísticas','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUMEFPSDcyQlJLUllVMFQxUU1TUk5PT1VLOSQlQCNjPTEu'],['7. Documentación: ASReview','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUQUZQTldUVVdCSlhWMEFEUDQzOVNXQVVTNyQlQCNjPTEu'],['8. Evaluación: variable y procedimiento','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFURE1TU04zRTRJMkFKMFRZV1VJUUZPNDdZMiQlQCNjPTEu'],['9. Evaluación: codificación y fiabilidad','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUNkVOT1BOM1NQVThBNlZUSThaV0JCRERFRyQlQCNjPTEu'],['10. Métodos de investigación: introducción y descriptivos','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUOU9ENzNaUDJVRDVPOEJQRENPWFgxMUZPVCQlQCNjPTEu'],['11. Métodos de investigación: correlacionales','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUOFlQQlM1S1FQUDZXMjlDOUU1R0tIQlUySSQlQCNjPTEu'],['12. Tipos de investigaciones: de intervención','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUNVdBTFdLS08yS0s4MlNENFVGRlFXMUE5ViQlQCNjPTEu'],['13. Tipos de investigaciones: revisión (síntesis)','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUM0tLNTdISFk4NjJQSkdCQ0VCVVQxSFZCWiQlQCNjPTEu'],['14. Análisis de datos: tipos de variables y descriptivos','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUMzZEMFBRSFNMQjEwQjRMWlhRWFhaOVo2QSQlQCNjPTEu'],['15. Análisis de datos: correlación (demostración)','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUMEZUU0s2OEZBS1Q1TUZER1ZYR1VEREJXQSQlQCNjPTEu'],['15b. Análisis de datos: correlación (ejemplo de artículo)','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUOUZSN1c2OVZQMFpSWVA2RVlSS0hTRktGSSQlQCNjPTEu'],['16. Análisis de datos: regresión','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUNldSNDdUMlE2Q1BKVU05VkRVOVZXQUs0UiQlQCNjPTEu'],['17. Análisis de datos: contrastes t','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUQ082VlFQVU1FQTVBS1FaMEVYT0FaSklNVCQlQCNjPTEu'],['18. Análisis de datos: ANOVA de un factor','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUMUNTWUxRSkFVVlFHM1FDTEY0SklSNEZPVCQlQCNjPTEu'],['19. Análisis de datos: ANOVA de medidas repetidas','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUM1U4TlBFMU5RUU9CNkNKMTdCWVNNWkJWOSQlQCNjPTEu'],['20. Gestión del cambio I','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUMTdIWEREQ1oxUk41SFdLR0Q1QUtLRFI1UiQlQCNjPTEu'],['21. Gestión del cambio II','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFURVBBNllPVDBLUFVUWkhNUUNDQVZLQjkzUCQlQCNjPTEu'],['22. Introducción al TFG','https://forms.office.com/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagph2DHU5OuoUBOtXEjoayzqWFUQjFDTkNDMkIxTkEyMzZUQ082RTVaSTgzNiQlQCNjPTEu']]],
+['ora','Vídeos','Tutoriales de las herramientas que usamos.',[['Buscar una intervención con Consensus','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQBAiKqR2M4QQ7vLbOQ9WNgwAVB55KD3pqyBYzQbQ0yOFBE'],['ResearchRabbit','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQCt-_GlMngrSaL0PadXwfcgAfFFrf4aUF1eAU_wsU-0KSU'],['Mendeley','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQBzmJVe7W01SK06rIFoOIvhAW7O-uhodjQjWkiIhC6tm0Y'],['ASReview 1 · Instalar Python (Windows)','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQA0cehv6YBvQpRaRbAXmyGEARJWK5SEnxb6SZ3F8AQbq0U'],['ASReview 2 · Instalar ASReview (Windows)','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQCGmYYfIYvSQbmJBUTK4X10Aa4iPJHzy1uRWxDaKmd7wy0'],['JASP · Tipos de variables y descriptivos','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQD8WkkYluyNR4fgtNmKcd6nAQYAEMXGZYo3S3iiEOG3Kmw'],['JASP · Correlación y regresión','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQC0JdUZwpbnQZ-dNZErXuogAR_3HINJKV4dSxVXOY0dBNQ'],['JASP · ANOVA','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQCUP2F_yAH1Soe2bfmKh1bLAej3ggm_aX7hlOC-CIzK4Hg'],['JASP · Fiabilidad','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQBWzrv43v_QTYP7SG0ooE1tAbiW8Y_Cnd56jscikFDXqvY']]]]},
+{id:'social',t:'Educación Social · 43811',sq:'mag',ci:'cob',boxes:[
+['cob','Diapositivas','Una presentación por tema.',[['0 · Presentación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQBHwHfZ9JvZSKiKcMR6ES-xAQxgsORZMSMX0WVb5fCNONw'],['1 · Introducción','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQAzpLrB6frTQpWk2xwU--dJAdyC7MkpNXMHW86uGQNGtqQ'],['2 · Evaluación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQCO__8-TMPGQq2cNNiumsiRAciXr0Mlxf105YxZSsrGrrc'],['3 · Tipos de investigación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQBY2gOlASUGSqnDx-Emvxk1AdyLlJyFQlsT63120uuYaqg'],['4 · Análisis de la información','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQDOIVE--lLWTbBowhJfuG8NAaIB_PKi_vBYYlkQWDWcSQA'],['5 · Gestión del cambio','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQDoTidZs9jpT5IfebxDJnuHAcWt_qitDfpGjMCFVEGdiW4']]],
+['mag','Trabajos aplicados','Instrucciones y materiales de los cinco trabajos.',[['TA1 · Entrevista','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQBpL4LtztT0TK7WBZNegFRqAbPv58maXHBwrJWKoKji9S0'],['TA2 · ¿Qué dice la ciencia?','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQD4CSMt4n6WTbaqwi9B0JuYAQ-3mv1H6_XVeqs15SnEZMc'],['TA3 · Divulgadores científicos (rúbrica)','https://forms.cloud.microsoft/e/6N0WaahrDZ'],['TA4 · Investigadores por un día (datos para JASP)','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQCb8mVHa0dGQJOo1BlKdjD0Ac99CWan_G9Alqc4KmdZqgc'],['TA5 · De la evidencia a la acción (caso de ejemplo)','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQAzbjZTK6k6QbJlPck0hAzrAeUya3Wnde-xrk_-e7cNARg']]],
+['vio','Exposiciones de repaso','La rúbrica de cada repaso, en Microsoft Forms.',[['T1 · Pensamiento científico','https://forms.cloud.microsoft/e/rfeB7sEzR6'],['T1 · Consensus y Web of Science','https://forms.cloud.microsoft/e/qaMeSgKifi'],['T2 · Variable y procedimiento','https://forms.cloud.microsoft/e/ktrrVbTrk8'],['T2 · Codificación y fiabilidad','https://forms.cloud.microsoft/e/wCuJag9aBQ'],['T3 · Introducción y descriptivos','https://forms.cloud.microsoft/e/cscNLHYSM2'],['T3 · Correlacionales','https://forms.cloud.microsoft/e/Ds8hmygajS'],['T3 · Intervencionales','https://forms.cloud.microsoft/e/1bCAp4kbY1'],['T3 · ASReview','https://forms.cloud.microsoft/e/qbHqSrTiFu'],['T3 · Revisión (síntesis)','https://forms.cloud.microsoft/e/6ypxzV5mAL'],['T3 · Ejemplo de metanálisis','https://forms.cloud.microsoft/e/BtX2yaSri5'],['T4 · Tipos de variables y descriptivos','https://forms.cloud.microsoft/e/vjWYMW5dAD'],['T4 · Correlación','https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStURVI5TFVLTFYzRTg0VVZIVDZNUTE5VFNVVyQlQCN0PWcu'],['T4 · Soledad en personas mayores','https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUNlQ3QTJUQzJRUldGNU1UNjVDNzkxMTZXOSQlQCN0PWcu'],['T4 · Parentalidad positiva','https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUM1BXSTM1TUFHVEdTWlI4OUY1T1JJODVKViQlQCN0PWcu'],['T4 · Mediación entre iguales','https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUOFdHTzMyS1IxTFlRTFc2R0tYOTZENzlRUSQlQCN0PWcu'],['T4 · Asistencia a un centro juvenil','https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUQzhFVjBJTE45TEdZTlBUN0xHMVk1N0JHTSQlQCN0PWcu'],['T4 · Metanálisis','https://forms.cloud.microsoft/e/bPSa4YXqyq']]],
+['ora','Vídeos','Grabaciones de las explicaciones.',[['0 · Presentación','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQAftJ8cZpw8Q7Va0hHBuPzrAfmNTyaLNIJtu66Cdc5G-s8'],['1 · Introducción','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQByEocItDwjSpuxOuuO9KqQAaPSePos99WYC67vF9ReKyI'],['2 · Evaluación','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQDWPlpxb7kQRbmq81IqXn1BAUJ4aOSCRZ-lRecthbLX2Y0'],['3 · Tipos de estudio','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQCpY0XiooMCSo8fEWUE3WuyAfRw1oGhLJtu4X1jLvKwhfU']]]]},
+{id:'comunes',t:'Recursos comunes',sq:'ora',ci:'vio',boxes:[
+['ora','Propuesta de intervención','Entregas de la modalidad de intervención y su plantilla.',[['Entrega 1','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQDQ8H-p1aLbQLmelJpPN21rAcsk-BNy9XM_Rz33VHvB-5c'],['Entrega 2','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQCYmjW_rO_ARqWvZ6x6N68CAWy3Jka14w62jZtRmPOGZoc'],['Entrega 3','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQA2LxtALYFiTL_xcfpH1K2sAQb349J6IpqTpiKGLmfw6e8'],['Entrega 4','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQBWqbVlXLRRToS_ETBmEAs9AeN4kzfaDr70MQD-TSBzneI'],['Plantilla de TFG de intervención','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQDkTYFKdmfjT5QmYU8rGmNBAeMaWDRbyGJIvh3xW-ks-Bk']]],
+['cob','Revisiones con ASReview','Cribado de artículos con aprendizaje automático.',[['Cómo instalar ASReview LAB','https://ulpgc-my.sharepoint.com/:b:/g/personal/jaime_leon_ulpgc_es/IQCcWA_lRXsqR5bT9w1VTA4eAa9BHIral-8x7duU8FRqBxg','PDF'],['Vídeo: ASReview 2.0','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQAQYaf8iDywSJF_6_KxK6AiAVwS53Sn0DZFYh7rx3RSO8U']]],
+['mag','Metodología y rúbricas','Todo lo que explica cómo evaluamos.',[['Metodología, fases y uso de la IA','https://mideulpgc.es/MIDEmetodologia'],['Métodos de evaluación','https://mideulpgc.es/metodosDeEvaluacion'],['Rúbricas de las exposiciones de repaso','https://mideulpgc.es/MIDEmetodologia'],['Carpeta con todos los materiales','https://ulpgc-my.sharepoint.com/:f:/g/personal/jaime_leon_ulpgc_es/IgAkou6fzb81TIZE9VTLBP_WATLAAA0T2gErmrd_xUdH870']]]]}];
+const tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
+tabs.innerHTML=MAT.map((m,i)=>`<button role="tab" id="tab-${m.id}" aria-controls="p-${m.id}" aria-selected="${i?'false':'true'}" tabindex="${i?-1:0}">${unit(m.sq,m.ci,'',22)}${esc(m.t)}</button>`).join('');
+panels.innerHTML=MAT.map((m,i)=>`<div class="panel" role="tabpanel" id="p-${m.id}" aria-labelledby="tab-${m.id}"${i?' hidden':''}>${m.boxes.map(([sq,h,d,ls])=>`<div class="box" style="--sq:var(--${sq})"><h3>${esc(h)}</h3><p class="d">${esc(d)}</p><ul>${ls.map(l=>`<li>${link(l)}</li>`).join('')}</ul></div>`).join('')}</div>`).join('');
+const bt=[...tabs.querySelectorAll('button')];
+const show=i=>{bt.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;document.getElementById('p-'+MAT[j].id).hidden=j!==i});try{localStorage.setItem('mide-tab',i)}catch(e){}};
+bt.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:-1)+bt.length)%bt.length;show(n);bt[n].focus();e.preventDefault()}})});
+try{const s=+localStorage.getItem('mide-tab');if(s>0&&s<bt.length)show(s)}catch(e){}
+
+const V=[]; /* vídeos del alumnado: pendientes de permiso */
+document.getElementById('vids').innerHTML=V.map(([c,t,s])=>`<a class="vid" href="https://mideulpgc.es/${s}"><span class="play" style="--sq:var(--${c})" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F7F5F0"/><path d="M10 7.5v9l7-4.5z" fill="#111"/></svg></span><span><b>${esc(t)}</b><span>mideulpgc.es/${s}</span></span></a>`).join('');
+}
+</script>
+</body>
+</html>

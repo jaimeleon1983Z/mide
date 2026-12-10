@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodología y evaluación · Área MIDE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro y colegial, para profesorado que pasa por la entrada de la facultad
+   IDEA: el póster de la entrada en versión página: arte óptico de Vasarely
+   PICTURE: la cuadrícula abombada de la cabecera y unidades cuadrado-círculo para cada trabajo
+   COLOUR and TYPE: negro, hueso y la gama cobalto-violeta-magenta-naranja-amarillo; Atkinson Hyperlegible
+   LAYOUT: cabecera negra con el arte a la derecha, franja óptica, itinerario, una ficha por trabajo, franja y pie negro */
+:root{color-scheme:light dark;--bg:light-dark(#F7F5F0,#111111);--ink:light-dark(#111111,#F2EFE8);--soft:light-dark(#3A3A3A,#C9C5BC);--card:light-dark(#FFFFFF,#1C1C1C);--line:light-dark(#E2DED5,#2C2C2C);
+--cob:#1D3FBB;--vio:#5A2D91;--mag:#D3236F;--ora:#F08A24;--yel:#F4C21B;--link:light-dark(#1D3FBB,#9DB0F5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h1,h2{font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:#111;color:#F7F5F0;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,32vw,420px)}
+header .txt{padding:clamp(28px,4vw,64px) clamp(16px,3vw,40px) clamp(28px,4vw,56px) max(5vw,16px)}
+header .art{width:100%;height:100%;min-height:320px;object-fit:cover;display:block}
+header p.k{margin:0 0 14px;font-weight:700;color:var(--yel);font-size:15px}
+header h1{font-size:clamp(32px,4.6vw,52px);line-height:1.04}
+header p.lead{margin:18px 0 0;font-size:18px;max-width:640px;color:#D9D6CF}
+.strip{display:block;width:100%;height:clamp(20px,2.9vw,34px);object-fit:cover;object-position:left}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:30px 0 0;list-style:none;padding:0}
+.route a{display:flex;align-items:center;gap:10px;color:#F7F5F0;text-decoration:none;min-height:44px}
+.route a:hover b,.route a:focus-visible b{text-decoration:underline}
+.route b{font-size:14px;line-height:1.25}
+.u{flex:none;display:grid;place-items:center;background:var(--sq)}
+.u i{display:grid;place-items:center;border-radius:50%;background:var(--ci);font:700 15px/1 'Atkinson Hyperlegible',sans-serif;font-style:normal;color:var(--tx)}
+.route .u{width:40px;height:40px}.route .u i{width:28px;height:28px;font-size:13px}
+.cards{display:flex;flex-direction:column;gap:22px}
+.ta{background:var(--card);padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 26px;scroll-margin-top:16px;border-top:6px solid var(--sq)}
+.ta>.u{width:72px;height:72px;grid-row:span 3}.ta>.u i{width:52px;height:52px;font-size:22px}
+.ta h2{font-size:clamp(24px,3vw,32px)}
+.ta p{margin:0;max-width:68ch}
+.ta .goal{font-size:17px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:10px}
+.meta h3{font:700 13px/1.3 'Atkinson Hyperlegible',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);margin-bottom:6px}
+.meta ol,.meta ul{margin:0;padding-left:20px;color:var(--soft)}
+.meta li{margin:2px 0}
+.ia{grid-column:2;margin-top:8px;padding:12px 16px;background:light-dark(#F1EEE7,#262626);color:var(--soft);font-size:15px}
+.ia strong{color:var(--ink)}
+.note{color:var(--soft);font-size:14px;margin-top:14px}
+.rub{grid-column:2;margin-top:6px!important;font-size:15px;color:var(--soft)}
+.rub a,.repasos a{color:var(--link);text-underline-offset:3px}
+.rub a{display:inline-block;padding:4px 0}
+.repasos{margin-top:44px}.repasos h2{font-size:clamp(24px,3vw,32px)}.repasos>p{max-width:68ch;color:var(--soft)}
+.repasos .meta{grid-template-columns:repeat(4,minmax(0,1fr))}.repasos li{padding:3px 0}
+.eval h2,.sec{font-size:clamp(24px,3vw,32px)}
+.eval>p.intro{color:var(--soft);max-width:72ch;margin:12px 0 22px}
+.evgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.ev{background:var(--card);border-top:6px solid var(--sq);padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px}
+.evh{display:flex;gap:14px;align-items:center}.evh .u{width:52px;height:52px}.evh .u i{width:36px;height:36px;font-size:17px}
+.ev h3{font-size:21px}.ev .w{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--soft)}
+.ev p{margin:0}.ev h4{margin:4px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.ev ul{margin:0;padding-left:20px;color:var(--soft);font-size:15px}.ev li{margin:4px 0}
+.ev .go a{color:var(--link);text-underline-offset:3px;display:inline-block;padding:4px 0}
+.sec{margin:52px auto 20px}
+footer{background:#111;color:#D9D6CF;font-size:15px}
+footer strong{color:var(--yel)}
+@media(max-width:900px){.evgrid{grid-template-columns:1fr}}
+@media(max-width:760px){header{grid-template-columns:1fr}header .art{min-height:0;height:180px}.route{grid-template-columns:1fr 1fr}.ta{grid-template-columns:1fr}.ta>.u{grid-row:auto;width:56px;height:56px}.ta>.u i{width:40px;height:40px;font-size:17px}.ia,.rub{grid-column:1}.meta,.repasos .meta{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+<div class="txt">
+<p class="k">Área de Métodos de Investigación y Diagnóstico en Educación · ULPGC</p>
+<h1>Metodología y evaluación: de la evidencia a la práctica</h1>
+<p class="lead">En nuestras asignaturas, el alumnado no solo estudia métodos de investigación: los usa para resolver situaciones de su futura profesión. Aquí explicamos cómo evaluamos y describimos los cinco trabajos aplicados, tal como se plantean en el Grado en Educación Social.</p>
+<ol class="route" id="ruta"></ol>
+</div>
+<img class="art" src="art/vasarely-header.svg" alt="" aria-hidden="true">
+</header>
+<img class="strip" src="art/vasarely-strip.svg" alt="" aria-hidden="true">
+
+<main class="band">
+<section class="wrap eval" id="evaluacion">
+<h2>Cómo evaluamos: tres elementos</h2>
+<p class="intro">La evaluación continua de nuestras asignaturas suele combinar tres elementos. El peso de cada uno lo fija la guía docente de cada asignatura; como ejemplo, indicamos el de Estrategias para el desarrollo científico de la educación social (43811).</p>
+<div class="evgrid">
+<article class="ev" style="--sq:var(--cob);--ci:var(--yel);--tx:#111">
+<div class="evh"><span class="u"><i>A</i></span><div><h3>Exposiciones de repaso</h3><p class="w">60 % en 43811 · hay que aprobarlas</p></div></div>
+<p>En las clases en las que se imparten contenidos se entregan antes unas preguntas, para que el alumnado sepa qué tendrá que presentar. Al empezar las clases siguientes, un grupo expone el repaso.</p>
+<h4>Cómo funciona</h4>
+<ul>
+<li>Se trabaja en grupo, pero cada día se sortea qué grupo y qué estudiante expone: todo el grupo tiene que dominar el tema.</li>
+<li>Máximo 7 minutos, con el apoyo de una presentación (Canva, PowerPoint…).</li>
+<li>Cada grupo tiene tres oportunidades de exponer a lo largo de la asignatura.</li>
+<li>Siempre hay una rúbrica conocida de antemano, para que sepan en qué centrarse.</li>
+<li>Evalúa el profesorado con esa rúbrica; el resto de la clase puede evaluar también. Quien más se acerque a la nota del docente suma 0,1 puntos en exposiciones cada vez que lo consigue (máximo 1 punto).</li>
+</ul>
+<p class="go"><a href="#repasos">Ver las rúbricas de los repasos</a></p>
+</article>
+<article class="ev" style="--sq:var(--mag);--ci:var(--yel);--tx:#111">
+<div class="evh"><span class="u"><i>B</i></span><div><h3>Trabajos aplicados</h3><p class="w">25 % en 43811 · hay que aprobarlos</p></div></div>
+<p>Trabajos prácticos en grupo que aplican los contenidos a casos de la futura profesión. Se hacen durante el horario de clase.</p>
+<h4>Cómo funciona</h4>
+<ul>
+<li>Cinco trabajos a lo largo del curso.</li>
+<li>Cada uno tiene sus fases y sus productos: informe, exposición o vídeo.</li>
+<li>Los que terminan en vídeo se hacen en una única sesión de clase. El alumnado ya conoce las instrucciones, pero el artículo o el caso práctico se entrega al inicio de esa clase.</li>
+<li>Se entregan en la carpeta de OneDrive del grupo.</li>
+<li>El profesorado los evalúa con una rúbrica en Microsoft Forms.</li>
+</ul>
+<p class="go"><a href="#trabajos">Ver los cinco trabajos y sus rúbricas</a></p>
+</article>
+<article class="ev" style="--sq:var(--vio);--ci:#F7F5F0;--tx:#111">
+<div class="evh"><span class="u"><i>C</i></span><div><h3>Trabajo académico</h3><p class="w">15 % en 43811 · no es obligatorio aprobarlo</p></div></div>
+<p>Una propuesta de TFG, para que el alumnado se familiarice con el trabajo de fin de grado antes de hacerlo. Se elabora fuera del aula, de forma individual o en grupo, y exige dedicación continuada.</p>
+<h4>Cómo funciona</h4>
+<ul>
+<li>Dos modalidades: revisión sistemática o propuesta de intervención.</li>
+<li>Se entrega por partes; cada entrega está vinculada a una actividad de clase y sus instrucciones se publican en el campus virtual a medida que avanza el temario.</li>
+<li><strong>Entrega 1:</strong> un problema de la vida profesional, la búsqueda en Web of Science o Consensus de un artículo que analice la eficacia de una intervención y los criterios para seleccionarlo.</li>
+<li><strong>Entrega 2</strong> (propuesta de intervención): contexto y destinatarios, análisis de necesidades (debilidades, amenazas, fortalezas y oportunidades), un objetivo propio adaptado de la intervención original y una tabla de sesiones con objetivos, contenidos, actividades, duración y resultados esperados.</li>
+<li>Errores que se corrigen a menudo: confundir el estudio elegido con la propia propuesta, mezclar objetivos, contenidos y actividades, o hablar de participantes en algo que aún no se ha aplicado.</li>
+</ul>
+</article>
+</div>
+<p class="note">Evaluación alternativa, para quien no sigue la continua (y en las convocatorias extraordinaria y especial): examen oral y entrega de los trabajos aplicados. Con eso la calificación es un 5; para optar a más hay que presentar el trabajo tipo TFG.</p>
+</section>
+<h2 class="wrap sec" id="trabajos">Los cinco trabajos aplicados</h2>
+<div class="wrap cards" id="fichas"></div>
+<p class="wrap note">Cada trabajo se entrega en la carpeta de OneDrive del grupo y se evalúa con una rúbrica en Microsoft Forms, que rellena el profesorado.</p>
+<section class="wrap repasos" id="repasos">
+<h2>Rúbricas de las exposiciones de repaso</h2>
+<p>Cada repaso tiene su rúbrica, que el alumnado conoce antes de exponer: recoge las preguntas que hay que responder y lo que no puede faltar. El profesorado la rellena en Microsoft Forms durante la exposición.</p>
+<div class="meta" id="rep"></div>
+</section>
+</main>
+
+<img class="strip" src="art/vasarely-strip.svg" alt="" aria-hidden="true" style="transform:scaleX(-1)">
+<footer class="band">
+<div class="wrap">¿Quieren saber más o probar algo parecido en su asignatura? Hablen con el profesorado del área de Métodos de Investigación y Diagnóstico en Educación: <strong>mide@ulpgc.es</strong></div>
+</footer>
+
+<script>
+{
+const TA=[
+{id:'ta1',t:'Entrevista',goal:'Entrenar dos competencias del profesional de la Educación Social: conducir una entrevista y codificar la información que se obtiene.',
+fases:['Delimitar el colectivo y una pregunta que no se responda con sí o no','Fundamentación: dos teorías y un sistema de categorías','Guion de la entrevista','Trabajo de campo: entrevista de 20 a 30 minutos, grabada con permiso','Codificación','Resumen y limitaciones','Informe y exposición'],
+prod:['Ficha del objeto de estudio','Libro de códigos con sus referencias','Transcripción e informe','Exposición en clase'],
+rub:[['Rúbrica de la entrevista','https://forms.cloud.microsoft/e/P1XamSsvKz']],
+ia:'La transcripción se hace con IA. Cada teoría lleva su referencia completa y la página donde se describen las categorías, para comprobar que se parte de lecturas reales y no de un resumen generado por una IA.'},
+{id:'ta2',t:'¿Lo dice la ciencia?',goal:'Contrastar con evidencia científica una afirmación que circula en TikTok o Instagram y comunicar el resultado de forma breve y comprensible. Las familias y los grupos con los que se trabaja llegan a menudo con ideas aprendidas en redes.',
+fases:['Localizar una afirmación tajante sobre un ámbito de la Educación Social','Reformularla como pregunta investigable: ¿X se relaciona con Y en la población Z?','Buscar en Consensus un estudio correlacional y decidir si la afirmación está respaldada, parcialmente respaldada o contradicha','Analizar el artículo: objetivo, población, instrumentos, procedimiento y variables','Exposición'],
+prod:['Registro de la afirmación','Informe del artículo con capturas que justifican cada respuesta','Exposición'],
+rub:[['Rúbrica de la descripción','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQA8or_nTuL-Sb_mAYk7kclGAfDkGZ_kJzpsi38d7z_rIso'],['Rúbrica de la exposición','https://forms.cloud.microsoft/pages/responsepage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUOU1TVDdUVU9RNFlSMk5GMjlWUTE2VEdZWiQlQCN0PWcu&route=shorturl']],
+ia:'Cada respuesta va acompañada de una captura del fragmento del artículo, para que el análisis se apoye en una lectura real y no en un resumen generado por una IA.'},
+{id:'ta3',t:'Divulgadores científicos',goal:'Explicar en un vídeo, a un público no especializado, lo que dice la investigación sobre un problema frecuente en su profesión, como hará cualquier profesional con familias, equipos o instituciones.',
+fases:[],prod:['Vídeo de divulgación'],ia:'',
+rub:[['Rúbrica del vídeo','https://forms.cloud.microsoft/e/6N0WaahrDZ']]},
+{id:'ta4',t:'Analistas de datos por un día',goal:'Comprender a fondo un artículo cuantitativo y reproducir su análisis principal en JASP con datos simulados. Todo se hace en una sola sesión.',
+fases:['Identificar el objetivo, la variable independiente y la dependiente','Reproducir con IA el instrumento que mide la variable dependiente','Crear una base de datos coherente con los resultados del artículo','Analizarla en JASP','Grabar el vídeo'],
+prod:['Vídeo (es lo único que se evalúa)'],
+rub:[['Rúbrica del vídeo','https://mideulpgc.es/43811TA4']],
+ia:'La IA reconstruye el cuestionario a partir del fragmento del artículo, no de memoria. Como suele inventar ítems o cambiar las escalas, el grupo entrega una comprobación de lo que tuvo que corregir.'},
+{id:'ta5',t:'De la evidencia a la acción',goal:'Diseñar una intervención socioeducativa basada en evidencia para un caso realista; por ejemplo, la soledad no deseada en personas mayores de un servicio municipal que opta a una convocatoria que solo financia programas con evidencia.',
+fases:['Buscar un artículo que haya puesto a prueba una intervención para un problema parecido y explicar la búsqueda','Presentar el artículo: objetivo, variables, muestra e intervención','Diseñar la propuesta: destinatarios, sesiones, cómo lograr el apoyo del equipo y cómo demostrar su eficacia','Grabar un vídeo para un público no experto'],
+prod:['Propuesta de intervención','Vídeo divulgativo'],ia:'',
+rub:[['Rúbrica de la intervención','https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUOEpJQTZDQ09UTDBIQzJOTlNTWjZCTjUzNyQlQCN0PWcu']]}
+];
+const REP=[
+['Tema 1 · Introducción',[['Pensamiento científico','https://forms.cloud.microsoft/e/rfeB7sEzR6'],['Consensus y Web of Science','https://forms.cloud.microsoft/e/qaMeSgKifi']]],
+['Tema 2 · Evaluación',[['Variable y procedimiento','https://forms.cloud.microsoft/e/ktrrVbTrk8'],['Codificación y fiabilidad','https://forms.cloud.microsoft/e/wCuJag9aBQ']]],
+['Tema 3 · Tipos de investigación',[['Introducción y descriptivos','https://forms.cloud.microsoft/e/cscNLHYSM2'],['Correlacionales','https://forms.cloud.microsoft/e/Ds8hmygajS'],['Intervencionales','https://forms.cloud.microsoft/e/1bCAp4kbY1'],['ASReview','https://forms.cloud.microsoft/e/qbHqSrTiFu'],['Revisión (síntesis)','https://forms.cloud.microsoft/e/6ypxzV5mAL'],['Ejemplo de metanálisis','https://forms.cloud.microsoft/e/BtX2yaSri5']]],
+['Tema 4 · Análisis de datos',[['Tipos de variables y descriptivos','https://forms.cloud.microsoft/e/vjWYMW5dAD'],['Correlación','https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStURVI5TFVLTFYzRTg0VVZIVDZNUTE5VFNVVyQlQCN0PWcu'],['Soledad en personas mayores','https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUNlQ3QTJUQzJRUldGNU1UNjVDNzkxMTZXOSQlQCN0PWcu'],['Parentalidad positiva','https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUM1BXSTM1TUFHVEdTWlI4OUY1T1JJODVKViQlQCN0PWcu'],['Mediación entre iguales','https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUOFdHTzMyS1IxTFlRTFc2R0tYOTZENzlRUSQlQCN0PWcu'],['Asistencia a un centro juvenil','https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUQzhFVjBJTE45TEdZTlBUN0xHMVk1N0JHTSQlQCN0PWcu'],['Metanálisis','https://forms.cloud.microsoft/e/bPSa4YXqyq']]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=i=>String(i+1);const PAL=[['--cob','--yel','#111'],['--vio','--ora','#111'],['--mag','--cob','#fff'],['--ora','--vio','#fff'],['--yel','--mag','#fff']];const unit=i=>{const[p,c,x]=PAL[i];return `style="--sq:var(${p});--ci:var(${c});--tx:${x}"`};
+document.getElementById('ruta').innerHTML=TA.map((x,i)=>`<li><a href="#${x.id}"><span class="u" ${unit(i)}><i>${num(i)}</i></span><b>${esc(x.t)}</b></a></li>`).join('');
+document.getElementById('fichas').innerHTML=TA.map((x,i)=>`<article class="ta" id="${x.id}" ${unit(i)}>
+<div class="u"><i>${num(i)}</i></div>
+<h2>${esc(x.t)}</h2>
+<p class="goal">${esc(x.goal)}</p>
+<div class="meta">
+${x.fases.length?`<div><h3>Fases</h3><ol>${x.fases.map(f=>`<li>${esc(f)}</li>`).join('')}</ol></div>`:''}
+<div><h3>Qué se entrega</h3><ul>${x.prod.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
+</div>
+${x.ia?`<p class="ia"><strong>Y la IA:</strong> ${esc(x.ia)}</p>`:''}
+<p class="rub"><strong>Cómo se evalúa:</strong> ${x.rub.map(([l,u])=>`<a href="${esc(u)}">${esc(l)}</a>`).join(' · ')}</p>
+</article>`).join('');
+document.getElementById('rep').innerHTML=REP.map(([t,fs])=>`<div><h3>${esc(t)}</h3><ul>${fs.map(([l,u])=>`<li><a href="${esc(u)}">${esc(l)}</a></li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
