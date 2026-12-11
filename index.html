@@ -77,6 +77,15 @@ section{margin-bottom:clamp(40px,5vw,64px)}
 .vid:hover b,.vid:focus-visible b{text-decoration:underline}
 .play{width:52px;height:52px;flex:none;background:var(--sq);display:grid;place-items:center}
 .play svg{width:24px;height:24px}
+.vid.vt{flex-direction:column;align-items:stretch;gap:0;padding:0}
+.vt .thumb{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--sq);border-top:6px solid var(--sq)}
+.vt .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transition:transform .3s}
+.vt:hover .thumb img,.vt:focus-visible .thumb img{transform:scale(1.03)}
+.vt .play{position:absolute;left:14px;bottom:14px}
+.vt .cap{display:block;padding:14px 18px 18px;color:var(--ink);font-size:inherit;font-weight:400}
+.vt .cap span{display:block;margin-top:2px}
+@media (prefers-reduced-motion:reduce){.vt .thumb img{transition:none}}
+@media(max-width:760px){.vt .thumb{aspect-ratio:16/11}}
 .note{color:var(--soft);font-size:14px;margin:14px 0 0}
 footer{background:#111;color:#D9D6CF;font-size:16px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
@@ -198,7 +207,7 @@ document.getElementById('tas').innerHTML=TA.map(([a,b,tx,t,d,ls],i)=>`<article c
 
 const MAT=[
 {id:'infantil',t:'Educación Infantil · 40277',sq:'cob',ci:'yel',boxes:[
-['cob','Diapositivas','Una presentación por tema.',[['1 · Introducción','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQCCJ-sGvevFQK1__X6A6OmXAV7ndGT03P82mz8Ep3qihyY'],['2 · Documentación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQCi7valAYGCSYGZ_3S4KRcnASwBG_SijPhslygYDFV6Oak'],['3 · Evaluación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQDNSbIDBQVLQYLW1tSiy49zAVUd05jrxGBraHdKpEgqFi8'],['3 · Evaluación: ejemplos de Infantil','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQDkerpipTVtTr7MianGVswiAS5TkfmoYN0j2IACKK0spqk'],['4 · Tipos de investigación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQCjTJv958z0Q4vNkr_UxID5AbK4CVVpjqEi_CzyYBpaaVU'],['5 · Gestión del cambio','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQBxArvQXDfFQIbwcGGC3UInAR6CgznILjmS7JAS-S6tfoM'],['7 · Introducción al TFG','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQAJXGWECz06T7ZTxpdV_KrDARVRDqLinQLePKOCQvpFaF4']]],
+['cob','Diapositivas','Una presentación por tema.',[['1 · Introducción','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQCCJ-sGvevFQK1__X6A6OmXAV7ndGT03P82mz8Ep3qihyY'],['2 · Documentación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQCi7valAYGCSYGZ_3S4KRcnASwBG_SijPhslygYDFV6Oak'],['3 · Evaluación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQDNSbIDBQVLQYLW1tSiy49zAVUd05jrxGBraHdKpEgqFi8'],['4 · Tipos de investigación','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQCjTJv958z0Q4vNkr_UxID5AbK4CVVpjqEi_CzyYBpaaVU'],['5 · Gestión del cambio','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQBxArvQXDfFQIbwcGGC3UInAR6CgznILjmS7JAS-S6tfoM'],['7 · Introducción al TFG','https://ulpgc-my.sharepoint.com/:p:/g/personal/jaime_leon_ulpgc_es/IQAJXGWECz06T7ZTxpdV_KrDARVRDqLinQLePKOCQvpFaF4']]],
 ['mag','Trabajos aplicados','Instrucciones para el alumnado.',[['Presentar un artículo que evalúe una intervención','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQClI2XYc6fYT7j6U40FnibFAevZR1QU1WRbA2i_82gf2YI']]],
 ['vio','Exposiciones de repaso','Formularios con los que se evalúa cada repaso.',[['Formularios de evaluación de las exposiciones','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQDnG0yMPGcnTLqoXMCyqTFbAaQhpGI0xvma9y9iK044pq8']]],
 ['ora','Vídeos','Grabaciones de las explicaciones.',[['0 · Presentación de la asignatura','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQBWPYKf3rGYSYYUX64BTOKkATS--8anem-vUW6lly6xBeQ'],['1 · Introducción','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQBbMKG84beURYVf_gj36yX9AbwdacoV7O5mVgZZhglpVaQ'],['2A · Fuentes de información','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQBdGFQIqeI9Tq-y1Heb5vCHAUsVYeUThg7nkY34364QsgE'],['2B · Citas y Web of Science','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQC3Qn4pybeRSaw-rcn4twuoAQVdh355_ol3mfl55mRJ8BQ'],['2C · Web of Science: intervenciones y buscadores','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQCuNBgwWUOoRp7o4aajxszqAftZjTQW32gxutbq7CN1u-U'],['Mendeley','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQCSsoNUNMnUTKJ0VmliDBXPAWFRjOiDSKD83YVlCzjm8M4'],['ASReview','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQCrOoY93NKjQoYYm2c9xV1fASaZhKUlzxsCo6M0Mrxrzaw'],['3 · Evaluación','https://ulpgc-my.sharepoint.com/:v:/g/personal/jaime_leon_ulpgc_es/IQAKtTp76zrwRpRSn5Fu1XJFAWnBs3eXwhLb1R6pEBKrG2s']]]]},
@@ -224,8 +233,8 @@ const show=i=>{bt.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabInd
 bt.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:-1)+bt.length)%bt.length;show(n);bt[n].focus();e.preventDefault()}})});
 try{const s=+localStorage.getItem('mide-tab');if(s>0&&s<bt.length)show(s)}catch(e){}
 
-const V=[['vio','¿Qué dice la ciencia?','MIDEvideoTA2'],['mag','Divulgadores científicos','MIDEvideoTA3'],['ora','Investigadores por un día','MIDEvideoTA4']];
-document.getElementById('vids').innerHTML=V.map(([c,t,s])=>`<a class="vid" href="https://mideulpgc.es/${s}"><span class="play" style="--sq:var(--${c})" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F7F5F0"/><path d="M10 7.5v9l7-4.5z" fill="#111"/></svg></span><span><b>${esc(t)}</b><span>mideulpgc.es/${s}</span></span></a>`).join('');
+const V=[['vio','¿Qué dice la ciencia?','MIDEvideoTA2','art/video-ta2.jpg'],['mag','Divulgadores científicos','MIDEvideoTA3','art/video-ta3.jpg'],['ora','Investigadores por un día','MIDEvideoTA4','art/video-ta4.jpg']];
+document.getElementById('vids').innerHTML=V.map(([c,t,s,img])=>`<a class="vid vt" href="https://mideulpgc.es/${s}"><span class="thumb" style="--sq:var(--${c})"><img src="${img}" alt="" loading="lazy" width="480" height="860"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F7F5F0"/><path d="M10 7.5v9l7-4.5z" fill="#111"/></svg></span></span><span class="cap"><b>${esc(t)}</b><span>mideulpgc.es/${s}</span></span></a>`).join('');
 }
 </script>
 </body>
