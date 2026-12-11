@@ -95,7 +95,7 @@ footer strong{color:var(--yel);font-size:20px}
 <p class="lead">Pocas veces sabemos qué se hace en el aula de al lado. En nuestras asignaturas, el alumnado aprende a tomar sus decisiones profesionales basándose en la evidencia, como se espera de cualquier profesional. Aquí lo contamos y compartimos los materiales.</p>
 <p class="quote">No dejarías que te operara un médico que no se basa en la evidencia. ¿Por qué dejar que eduque alguien que no lo hace?</p>
 <nav aria-label="Secciones">
-<a href="#asignaturas">Asignaturas</a><a href="#contenidos">Contenidos</a><a href="#evaluacion">Cómo evaluamos</a><a href="#trabajos">Trabajos aplicados</a><a href="#materiales">Materiales</a><a href="#enlaces">Enlaces</a>
+<a href="#asignaturas">Asignaturas</a><a href="#contenidos">Contenidos</a><a href="#evaluacion">Cómo evaluamos</a><a href="#trabajos">Trabajos aplicados</a><a href="#materiales">Materiales</a><a href="#videos">Vídeos del alumnado</a><a href="#enlaces">Enlaces</a>
 </nav>
 </div>
 <img class="art" src="art/vasarely-header.svg" alt="" aria-hidden="true">
@@ -140,7 +140,7 @@ footer strong{color:var(--yel);font-size:20px}
 <p class="note">Los archivos se abren sin necesidad de cuenta. ¿Buscan algo que no está aquí? <a href="https://ulpgc-my.sharepoint.com/:f:/g/personal/jaime_leon_ulpgc_es/IgAkou6fzb81TIZE9VTLBP_WATLAAA0T2gErmrd_xUdH870">Abrir la carpeta con todos los materiales</a>.</p>
 </section>
 
-<section class="wrap" id="videos" hidden>
+<section class="wrap" id="videos">
 <h2 class="h2"><span class="u" style="--sq:var(--yel);--ci:var(--mag)"><i></i></span>Vídeos del alumnado</h2>
 <p class="intro">Tres ejemplos de lo que produce el alumnado en una sola sesión de clase.</p>
 <div class="vids" id="vids"></div>
@@ -191,9 +191,9 @@ document.getElementById('cont').innerHTML=CONT.map(([a,b,t,d])=>`<div class="ite
 
 const TA=[
 ['cob','yel','#111','Entrevista','Eligen un colectivo y una pregunta, la fundamentan en dos teorías, entrevistan a una persona y codifican lo que cuenta con un sistema de categorías.',[['Instrucciones','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQBpL4LtztT0TK7WBZNegFRqAbPv58maXHBwrJWKoKji9S0'],['Rúbrica','https://forms.cloud.microsoft/e/P1XamSsvKz']]],
-['vio','ora','#111','¿Qué dice la ciencia?','Toman una afirmación de TikTok o Instagram, la reformulan como una pregunta que se pueda investigar y la contrastan con un estudio científico.',[['Instrucciones','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQD4CSMt4n6WTbaqwi9B0JuYAQ-3mv1H6_XVeqs15SnEZMc'],['Rúbrica de la descripción','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQA8or_nTuL-Sb_mAYk7kclGAfDkGZ_kJzpsi38d7z_rIso'],['Rúbrica de la exposición','https://forms.cloud.microsoft/pages/responsepage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUOU1TVDdUVU9RNFlSMk5GMjlWUTE2VEdZWiQlQCN0PWcu&route=shorturl']]],
-['mag','cob','#fff','Divulgadores científicos','Explican en un vídeo, a un público no especializado, lo que dice la investigación sobre un problema frecuente en su profesión.',[['Rúbrica','https://forms.cloud.microsoft/e/6N0WaahrDZ']]],
-['ora','vio','#fff','Investigadores por un día','En una sesión recorren los pasos de un investigador: objetivo, instrumento de evaluación, base de datos y análisis en JASP.',[['Instrucciones y datos','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQCb8mVHa0dGQJOo1BlKdjD0Ac99CWan_G9Alqc4KmdZqgc'],['Rúbrica','https://mideulpgc.es/43811TA4']]],
+['vio','ora','#111','¿Qué dice la ciencia?','Toman una afirmación de TikTok o Instagram, la reformulan como una pregunta que se pueda investigar y la contrastan con un estudio científico.',[['Instrucciones','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQD4CSMt4n6WTbaqwi9B0JuYAQ-3mv1H6_XVeqs15SnEZMc'],['Rúbrica de la descripción','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQA8or_nTuL-Sb_mAYk7kclGAfDkGZ_kJzpsi38d7z_rIso'],['Rúbrica de la exposición','https://forms.cloud.microsoft/pages/responsepage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUOU1TVDdUVU9RNFlSMk5GMjlWUTE2VEdZWiQlQCN0PWcu&route=shorturl'],['Vídeo del alumnado','https://mideulpgc.es/MIDEvideoTA2']]],
+['mag','cob','#fff','Divulgadores científicos','Explican en un vídeo, a un público no especializado, lo que dice la investigación sobre un problema frecuente en su profesión.',[['Rúbrica','https://forms.cloud.microsoft/e/6N0WaahrDZ'],['Vídeo del alumnado','https://mideulpgc.es/MIDEvideoTA3']]],
+['ora','vio','#fff','Investigadores por un día','En una sesión recorren los pasos de un investigador: objetivo, instrumento de evaluación, base de datos y análisis en JASP.',[['Instrucciones y datos','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQCb8mVHa0dGQJOo1BlKdjD0Ac99CWan_G9Alqc4KmdZqgc'],['Rúbrica','https://mideulpgc.es/43811TA4'],['Vídeo del alumnado','https://mideulpgc.es/MIDEvideoTA4']]],
 ['yel','mag','#fff','De la evidencia a la acción','Ante un caso realista, buscan una intervención que haya funcionado, la adaptan al servicio y planifican cómo demostrar su eficacia.',[['Caso de ejemplo','https://ulpgc-my.sharepoint.com/:w:/g/personal/jaime_leon_ulpgc_es/IQAzbjZTK6k6QbJlPck0hAzrAeUya3Wnde-xrk_-e7cNARg'],['Rúbrica','https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=HHO7sg1GD0KkdT7WFagphxOfE78esytGguXhZxlfxStUOEpJQTZDQ09UTDBIQzJOTlNTWjZCTjUzNyQlQCN0PWcu']]]];
 document.getElementById('tas').innerHTML=TA.map(([a,b,tx,t,d,ls],i)=>`<article class="ta" style="--sq:var(--${a})">${unit(a,b,String(i+1),44,tx)}<h3>${esc(t)}</h3><p>${esc(d)}</p><ul>${ls.map(l=>`<li>${link(l)}</li>`).join('')}</ul></article>`).join('');
 
@@ -225,7 +225,7 @@ const show=i=>{bt.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabInd
 bt.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:-1)+bt.length)%bt.length;show(n);bt[n].focus();e.preventDefault()}})});
 try{const s=+localStorage.getItem('mide-tab');if(s>0&&s<bt.length)show(s)}catch(e){}
 
-const V=[]; /* vídeos del alumnado: pendientes de permiso */
+const V=[['vio','¿Qué dice la ciencia?','MIDEvideoTA2'],['mag','Divulgadores científicos','MIDEvideoTA3'],['ora','Investigadores por un día','MIDEvideoTA4']];
 document.getElementById('vids').innerHTML=V.map(([c,t,s])=>`<a class="vid" href="https://mideulpgc.es/${s}"><span class="play" style="--sq:var(--${c})" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F7F5F0"/><path d="M10 7.5v9l7-4.5z" fill="#111"/></svg></span><span><b>${esc(t)}</b><span>mideulpgc.es/${s}</span></span></a>`).join('');
 }
 </script>
